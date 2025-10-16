@@ -1,0 +1,161 @@
+/* 
+ * ================================================================
+ * FormulaBox.css - Componente FormulaBox
+ * ================================================================
+ * 
+ * Caixas para fórmulas matemáticas com KaTeX:
+ * - Suporte responsivo com clamp()
+ * - Estados expansível/colapsável  
+ * - Numeração de fórmulas
+ * - Lista de variáveis
+ * - Componentes interativos
+ * ================================================================
+ */
+
+.formula-box {
+    background: white;
+    border: 2px solid var(--iscte-blue);
+    border-radius: 12px;
+    margin: 1.5rem 0;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 60, 113, 0.1);
+}
+
+.formula-header {
+    background: linear-gradient(135deg, var(--iscte-blue), var(--iscte-light-blue));
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.formula-header.clickable {
+    cursor: pointer;
+}
+
+.formula-title {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: black !important;
+}
+
+.formula-title * {
+    color: black !important;
+}
+
+.formula-actions {
+    display: flex;
+    align-items: center;
+}
+
+.formula-actions .btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.formula-actions .btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.formula-content {
+    padding: 1.5rem;
+    transition: max-height 0.3s ease;
+    overflow: hidden;
+}
+
+.formula-content.collapsed {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.formula-display {
+    text-align: center;
+    position: relative;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: var(--bs-gray-50);
+    border-radius: 8px;
+    border-left: 4px solid var(--iscte-blue);
+}
+
+.formula-display.display-block {
+    font-size: 1.2rem;
+}
+
+.formula-display.numbered {
+    padding-right: 3rem;
+}
+
+.formula-number {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: bold;
+    color: var(--iscte-blue);
+}
+
+.formula-description {
+    margin: 1rem 0;
+    padding: 0.75rem;
+    background: rgba(0, 60, 113, 0.05);
+    border-radius: 6px;
+    font-style: italic;
+}
+
+.formula-variables {
+    margin-top: 1rem;
+}
+
+.formula-variables h6 {
+    color: var(--iscte-blue);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.variables-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.variable-item {
+    display: flex;
+    align-items: center;
+    margin: 0.3rem 0;
+    padding: 0.3rem 0;
+}
+
+.variable-symbol {
+    font-family: 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--iscte-blue);
+    min-width: 2rem;
+    margin-right: 1rem;
+}
+
+.variable-description {
+    flex: 1;
+    margin-right: 0.5rem;
+}
+
+.variable-unit {
+    color: var(--bs-gray-600);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.formula-interactive {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: var(--bs-gray-50);
+    border-radius: 8px;
+    border: 1px solid var(--bs-gray-200);
+}

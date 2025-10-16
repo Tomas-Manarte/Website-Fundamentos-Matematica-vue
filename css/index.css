@@ -1,0 +1,48 @@
+/* 
+ * ================================================================
+ * INDEX.CSS - Ponto de Entrada Principal do CSS
+ * ================================================================
+ * 
+ * File importa todos os estilos CSS do projeto numa ordem
+ * otimizada que garante que as dependências são carregadas primeiro
+ * e que não existe conflitos entre estilos.
+ * 
+ * ESTRUTURA :
+ * 1. GLOBAL (1)    → Variáveis, reset, layout base
+ * 2. LAYOUT (3)    → Estrutura da aplicação (navbar, sidebar, footer)  
+ * 3. COMPONENTS (6) → Componentes Vue específicos (alfabética)
+ * 
+ * USO: import '../css/index.css' (apenas uma vez no main.js)
+ * ================================================================
+ */
+
+/* =============================================================================
+   1. GLOBAL - Base da Aplicação
+   ============================================================================= */
+
+@import './global.css';
+
+/* =============================================================================
+   2. LAYOUT - Estrutura Principal
+   ============================================================================= */
+
+@import './layout/navbar.css';
+@import './layout/sidebar.css';
+@import './layout/footer.css';
+
+/* =============================================================================
+   3.COMPONENTES VUE - Por Ordem Alfabética
+   ============================================================================= */
+
+/* Componentes UI */
+@import './components/AcademicSection.css';
+@import './components/InfoBox.css';
+@import './components/Reference.css';
+
+/* Componentes Matemáticos */
+@import './components/FormulaBox.css';
+
+/* Componentes P5.js */
+@import './components/P5Component.css';
+@import './components/SimulationControlPanel.css';
+

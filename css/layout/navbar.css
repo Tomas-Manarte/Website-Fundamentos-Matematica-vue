@@ -1,0 +1,66 @@
+/* navbar.css - Estilos da barra de navegação */
+
+/* --- NAVBAR --- */
+.navbar {
+    height: var(--navbar-height);
+    background: linear-gradient(135deg, var(--iscte-blue) 0%, var(--iscte-dark-blue) 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1100; /* above sidebar (1030) */
+    padding: 0 20px;
+}
+
+.navbar-brand {
+    color: white !important;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.iscte-logo {
+    height: 35px;
+    width: auto;
+    filter: brightness(0) invert(1);
+}
+
+.navbar-toggler {
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    background: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.navbar-toggler:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+/* Responsividade do botão hamburger */
+@media (min-width: 769px) {
+    /* Desktop: esconder botão hamburger */
+    .navbar-toggler {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Mobile: mostrar botão hamburger */
+    .navbar-toggler {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+}

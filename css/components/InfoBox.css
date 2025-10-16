@@ -1,0 +1,89 @@
+/* 
+ * ================================================================
+ * InfoBox.css - Componente InfoBox
+ * ================================================================
+ * 
+ * Caixas de informação com diferentes tipos e estados:
+ * - Info, Warning, Success, Error
+ * - Note, Definition, Theorem, Example
+ * - Suporte a expansão/colapso
+ * ================================================================
+ */
+
+.info-box {
+    border: 1px solid;
+    border-radius: 8px;
+    margin: 1rem 0;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.info-box-info {
+    border-color: var(--bs-info);
+    background: rgba(13, 202, 240, 0.05);
+}
+
+.info-box-warning {
+    border-color: var(--bs-warning);
+    background: rgba(255, 193, 7, 0.05);
+}
+
+.info-box-success {
+    border-color: var(--bs-success);
+    background: rgba(25, 135, 84, 0.05);
+}
+
+.info-box-error {
+    border-color: var(--bs-danger);
+    background: rgba(220, 53, 69, 0.05);
+}
+
+.info-box-note {
+    border-color: var(--bs-secondary);
+    background: rgba(108, 117, 125, 0.05);
+}
+
+.info-box-definition {
+    border-color: var(--iscte-blue);
+    background: rgba(0, 60, 113, 0.05);
+}
+
+.info-box-theorem {
+    border-color: var(--iscte-orange);
+    background: rgba(255, 165, 0, 0.05);
+}
+
+.info-box-example {
+    border-color: var(--bs-purple);
+    background: rgba(102, 16, 242, 0.05);
+}
+
+.info-box-header {
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.info-box-header.clickable {
+    cursor: pointer;
+}
+
+.info-box-title {
+    display: flex;
+    align-items: center;
+}
+
+.info-box-content {
+    padding: 1rem;
+    transition: max-height 0.3s ease;
+    overflow: hidden;
+}
+
+.info-box-content.collapsed {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}

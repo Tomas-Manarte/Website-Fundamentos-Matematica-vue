@@ -1,0 +1,103 @@
+/* 
+ * ================================================================
+ * P5Component.css - Componente P5.js
+ * ================================================================
+ * 
+ * Estilos para simulações p5.js:
+ * - Container do canvas
+ * - Layouts responsivos
+ * - Controles de simulação
+ * - Estados de loading
+ * ================================================================
+ */
+
+.p5-container {
+    position: relative;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.375rem;
+    overflow: hidden;
+    background: rgb(173, 216, 230); /* Azul claro igual às simulações */
+    width: 100%;
+    min-height: 300px;
+}
+
+/* Canvas responsivo */
+.p5-container canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    width: 100% !important;
+}
+
+.p5-simulation-container {
+    margin-bottom: 1rem;
+}
+
+.p5-simulation-container h5 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* Layout das simulações */
+.simulation-complete-container {
+    width: 100%;
+}
+
+.simulation-layout {
+    min-height: 500px; /* Aumentado para coincidir com a altura dos controlos */
+}
+
+/* Container principal da simulação - ajusta altura aos controlos */
+.simulation-layout .flex-grow-1 {
+    display: flex;
+    flex-direction: column;
+}
+
+.simulation-layout .flex-grow-1 > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.p5-container {
+    flex: 1;
+    min-height: 400px; /* Aumentado para melhor alinhamento */
+}
+
+.simulation-controls-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+/* Altura específica para desktop - combina com controlos */
+@media (min-width: 1400px) {
+    .simulation-layout {
+        flex-direction: row !important;
+        align-items: stretch;
+    }
+    
+    .p5-container {
+        height: 100%;
+        min-height: 450px; /* Altura mínima para combinar com controlos */
+    }
+}
+
+/* Responsividade melhorada - mobile e telas pequenas */
+@media (max-width: 1399.98px) {
+    .simulation-controls-sidebar {
+        width: 100%;
+        max-width: none;
+    }
+    
+    .simulation-layout {
+        flex-direction: column !important;
+    }
+    
+    /* Altura fixa para mobile conforme solicitado */
+    .p5-container {
+        height: 250px !important;
+        min-height: 250px;
+        max-height: 250px;
+    }
+}

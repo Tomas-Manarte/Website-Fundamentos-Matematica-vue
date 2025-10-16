@@ -1,0 +1,82 @@
+/* 
+ * ================================================================
+ * AcademicSection.css - Componente AcademicSection
+ * ================================================================
+ * 
+ * Seções académicas com:
+ * - Ícones e títulos estruturados
+ * - Estados colapsável/expansível
+ * - Layout responsivo
+ * - Estilo académico profissional
+ * ================================================================
+ */
+
+.academic-section {
+    margin: 2rem 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.academic-section.collapsible .section-header {
+    cursor: pointer;
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--bs-gray-50), var(--bs-gray-100));
+    border-bottom: 1px solid var(--bs-gray-200);
+}
+
+.section-icon {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    background: var(--iscte-blue);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.section-title-container {
+    flex: 1;
+}
+
+.section-title {
+    margin: 0 0 0.5rem 0;
+    color: var(--iscte-blue);
+    font-weight: 600;
+}
+
+.section-subtitle {
+    margin: 0;
+    color: var(--bs-gray-600);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.section-toggle {
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--bs-gray-300);
+    color: var(--bs-gray-600);
+}
+
+.section-content {
+    padding: 2rem;
+    transition: max-height 0.3s ease;
+    overflow: hidden;
+}
+
+.section-content.collapsed {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
