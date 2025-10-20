@@ -24,8 +24,11 @@ function fishSeparation(p) {
             this.perceptionRadius = perceptionRadius;
             // Limita as forças aplicadas pra não serem mt fortes
             this.maxForce = maxForce;
+            this.tailAngle = 0; // Initialize tail angle for wiggling
+            this.tailWiggleSpeed = 0.25; // Speed of tail oscillation
+            this.tailWiggleAmplitude = p.radians(30); // Max angle of tail wiggle
         }
-
+            
         show() {
             p.push();
             p.translate(this.position.x, this.position.y);
@@ -41,12 +44,20 @@ function fishSeparation(p) {
             // Corpo do peixe (elipse)
             p.ellipse(0, 0, 16, 8);
             
-            // Cauda do peixe (triângulo)
+            // Update tail angle for wiggling effect
+            let wiggleSpeed = this.tailWiggleSpeed * (1 + this.velocity.mag() * 0.01);
+            this.tailAngle = p.sin(p.frameCount * wiggleSpeed) * this.tailWiggleAmplitude;
+            
+            // Cauda do peixe
+            p.push();
+            p.translate(-8, 0); // Move to tail base
+            p.rotate(this.tailAngle); // Apply wiggle rotation
             p.beginShape();
-            p.vertex(-8, 0);
-            p.vertex(-14, -4);
-            p.vertex(-14, 4);
+            p.vertex(0, 0); // Base of tail (connected to body)
+            p.vertex(-6, -4); // Left point of tail
+            p.vertex(-6, 4); // Right point of tail
             p.endShape(p.CLOSE);
+            p.pop();
             
             p.pop();
             
