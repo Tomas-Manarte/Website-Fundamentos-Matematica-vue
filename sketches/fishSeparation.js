@@ -6,7 +6,7 @@ function fishSeparation(p) {
     let numFishes = 50;
     let maxSpeed = 2;
     let isRunning = true; // BTn de play/pause
-    let perceptionRadius = 50;
+    let perceptionRadius = 100;
     let maxForce = 0.1;
     let separationWeight = 1.5;
     let repulsionRadiusMultiplier = 0.5;
@@ -67,7 +67,7 @@ function fishSeparation(p) {
                 p.noFill();
                 p.stroke(52, 152, 219, 50);
                 p.strokeWeight(1);
-                p.circle(this.position.x, this.position.y, this.perceptionRadius * 2);
+                p.circle(this.position.x, this.position.y, this.perceptionRadius);
                 p.pop();
             }
             
@@ -76,8 +76,8 @@ function fishSeparation(p) {
                 p.noFill();
                 p.stroke(255, 100, 100, 50);
                 p.strokeWeight(1);
-                let repulsionRadius = (this.perceptionRadius / 2) * repulsionRadiusMultiplier;
-                p.circle(this.position.x, this.position.y, repulsionRadius * 2);
+                let repulsionRadius = this.perceptionRadius * repulsionRadiusMultiplier;
+                p.circle(this.position.x, this.position.y, repulsionRadius);
                 p.pop();
             }
         }
@@ -109,7 +109,7 @@ function fishSeparation(p) {
             let neighbor_count = 0;
             
             // Calcula raio de repulsão baseado no multiplicador
-            let repulsionRadius = (this.perceptionRadius / 2) * repulsionRadiusMultiplier;
+            let repulsionRadius = this.perceptionRadius * repulsionRadiusMultiplier;
 
             // Pra cada peixe no range add um vector ao steering vector apontando longe desse peixe
             for (let other of fishes) {
@@ -219,7 +219,7 @@ function fishSeparation(p) {
             numFishes = 50;
             maxSpeed = 2;
             separationWeight = 1.5;
-            perceptionRadius = 50;
+            perceptionRadius = 100;
             repulsionRadiusMultiplier = 0.5;
             showPerceptionRadius = false;
             showRepulsionRadius = false;

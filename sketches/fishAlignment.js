@@ -75,7 +75,7 @@ function fishAlignment(p) {
         p.noFill();
         p.stroke(100, 150, 255, 100);
         p.strokeWeight(1);
-        p.circle(this.position.x, this.position.y, cohesionRadius * 2);
+        p.circle(this.position.x, this.position.y, cohesionRadius);
         p.pop();
       }
       
@@ -85,7 +85,7 @@ function fishAlignment(p) {
         p.noFill();
         p.stroke(255, 100, 100, 100);
         p.strokeWeight(1);
-        p.circle(this.position.x, this.position.y, separationRadius * 2);
+        p.circle(this.position.x, this.position.y, separationRadius);
         p.pop();
       }
       
@@ -95,7 +95,7 @@ function fishAlignment(p) {
         p.noFill();
         p.stroke(100, 255, 100, 100);
         p.strokeWeight(1);
-        p.circle(this.position.x, this.position.y, cohesionRadius * 2);
+        p.circle(this.position.x, this.position.y, cohesionRadius);
         p.pop();
       }
       
@@ -105,7 +105,7 @@ function fishAlignment(p) {
         p.noFill();
         p.stroke(255, 255, 100, 100);
         p.strokeWeight(1);
-        p.circle(this.position.x, this.position.y, alignmentRadius * 2);
+        p.circle(this.position.x, this.position.y, alignmentRadius);
         p.pop();
       }
       

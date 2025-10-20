@@ -68,7 +68,7 @@ function fishCohesion(p) {
                 p.noFill();
                 p.stroke(52, 152, 219, 50);
                 p.strokeWeight(1);
-                p.circle(this.position.x, this.position.y, this.perceptionRadius * 2);
+                p.circle(this.position.x, this.position.y, this.perceptionRadius);
                 p.pop();
             }
             
