@@ -219,7 +219,7 @@
 
                     <!-- Controle do Raio de Repulsão -->
                     <div class="mb-3">
-                      <label class="form-label small">
+                      <label class="form-label small fw-semibold" style="color: var(--iscte-blue);">
                         Raio de Repulsão: <span class="badge" style="background: var(--iscte-light-blue);">{{ Math.round(repulsionRadiusMultiplier * 100) }}%</span>
                       </label>
                       <div class="d-flex align-items-center">
@@ -402,7 +402,7 @@
                   <!-- Raio de Percepção -->
                   <div class="mb-3">
                     <label class="form-label small fw-semibold" style="color: var(--iscte-blue);">
-                      Raio de Percepção <small class="text-muted">(onde detecta)</small>: <span class="badge" style="background: var(--iscte-blue);">{{ cohesionPerceptionRadius }}px</span>
+                      Raio de Percepção: <span class="badge" style="background: var(--iscte-blue);">{{ cohesionPerceptionRadius }}px</span>
                     </label>
                     <input type="range" 
                            class="form-range" 
@@ -420,7 +420,7 @@
                   <!-- Raio de Repulsão -->
                   <div class="mb-3">
                     <label class="form-label small fw-semibold" style="color: var(--iscte-blue);">
-                      Raio de Repulsão <small class="text-muted">(onde foge)</small>: <span class="badge" style="background: var(--iscte-light-blue);">{{ Math.round(cohesionRepulsionRadiusMultiplier * 100) }}%</span>
+                      Raio de Repulsão: <span class="badge" style="background: var(--iscte-light-blue);">{{ Math.round(cohesionRepulsionRadiusMultiplier * 100) }}%</span>
                     </label>
                     <input type="range" 
                            class="form-range" 
@@ -454,7 +454,7 @@
                              v-model="showCohesionCenter"
                              @change="toggleCohesionCenter">
                       <label class="form-check-label small" for="showCohesionCenter">
-                        <i class="bi bi-eye" style="color: #4285f4;"></i> Mostrar Raios de Coesão
+                        <i class="bi bi-eye text-danger"></i> Mostrar Centro de Coesão
                       </label>
                     </div>
                   </div>
@@ -654,7 +654,7 @@
                     <!-- Raio de Separação (percentagem do raio de percepção) -->
                     <div class="mb-3">
                       <label class="form-label small fw-semibold" style="color: var(--iscte-blue);">
-                        Separação: <span class="badge bg-danger">{{ separationRadius }}%</span> do raio percepção
+                        Separação: <span class="badge bg-danger">{{ separationRadius }}%</span> do raio de percepção
                       </label>
                       <input type="range" class="form-range" min="25" max="75" v-model="separationRadius" @input="updatePerceptionRadii">
                       <div class="d-flex justify-content-between small text-muted">
@@ -667,27 +667,15 @@
                     <div class="mb-3">
                       <h6 class="small fw-semibold mb-2" style="color: var(--iscte-blue);">Visualizações:</h6>
                       <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="showPerceptionRadius" v-model="showPerceptionRadius" @change="toggleVisualization">
-                        <label class="form-check-label small" for="showPerceptionRadius">
-                          <span class="text-primary">■</span> Raios de Percepção
+                        <input class="form-check-input" type="checkbox" id="showCohesionRadius" v-model="showCohesionRadius" @change="toggleVisualization">
+                        <label class="form-check-label small" for="showCohesionRadius">
+                            <i class="bi bi-eye" style="color: #4285f4;"></i> Raios de Percepção
                         </label>
                       </div>
                       <div class="form-check">
                         <input class="form-check-input" type="checkbox" id="showSeparationRadius" v-model="showSeparationRadius" @change="toggleVisualization">
                         <label class="form-check-label small" for="showSeparationRadius">
-                          <span class="text-danger">■</span> Raios de Separação
-                        </label>
-                      </div>
-                      <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="showCohesionRadius" v-model="showCohesionRadius" @change="toggleVisualization">
-                        <label class="form-check-label small" for="showCohesionRadius">
-                          <span class="text-success">■</span> Raios de Coesão
-                        </label>
-                      </div>
-                      <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="showAlignmentRadius" v-model="showAlignmentRadius" @change="toggleVisualization">
-                        <label class="form-check-label small" for="showAlignmentRadius">
-                          <span class="text-primary">■</span> Raios de Alinhamento
+                          <i class="bi bi-eye text-danger"></i> Raios de Separação
                         </label>
                       </div>
                     </div>

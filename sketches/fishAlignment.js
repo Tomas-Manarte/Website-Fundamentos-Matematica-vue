@@ -34,7 +34,7 @@ function fishAlignment(p) {
       this.maxForce = 0.1;
       this.tailAngle = 0; // Initialize tail angle for wiggling
       this.tailWiggleSpeed = 0.25; // Speed of tail oscillation
-    this.tailWiggleAmplitude = p.radians(30); // Max angle of tail wiggle
+      this.tailWiggleAmplitude = p.radians(30); // Max angle of tail wiggle
     }
           
     show() {
@@ -93,7 +93,7 @@ function fishAlignment(p) {
       if (showCohesionRadius) {
         p.push();
         p.noFill();
-        p.stroke(100, 255, 100, 100);
+        p.stroke(100, 150, 255, 100);
         p.strokeWeight(1);
         p.circle(this.position.x, this.position.y, cohesionRadius);
         p.pop();

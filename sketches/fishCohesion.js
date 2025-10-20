@@ -81,13 +81,6 @@ function fishCohesion(p) {
                     p.fill(255, 100, 100, 120);
                     p.noStroke();
                     p.circle(center.x, center.y, 12);
-                    
-                    // Raio de coesão (círculo em volta do centro)
-                    p.noFill();
-                    p.stroke(255, 100, 100, 80);
-                    p.strokeWeight(2);
-                    p.circle(center.x, center.y, 30); // Raio visual de coesão
-                    p.pop();
                 }
             }
         }
