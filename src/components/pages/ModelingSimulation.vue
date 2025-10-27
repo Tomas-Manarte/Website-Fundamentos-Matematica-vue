@@ -617,7 +617,7 @@
                       <label class="form-label small fw-semibold text-danger">
                         Separação: <span class="badge bg-danger">{{ separationWeight.toFixed(1) }}</span>
                       </label>
-                      <input type="range" class="form-range" min="0" max="3" step="0.1" v-model="separationWeight" @input="updateForceWeights">
+                      <input type="range" class="form-range" min="0" max="3" step="0.1" v-model.number="separationWeight" @input="updateForceWeights">
                     </div>
 
                     <!-- Força de Coesão -->
@@ -625,7 +625,7 @@
                       <label class="form-label small fw-semibold text-success">
                         Coesão: <span class="badge bg-success">{{ cohesionWeight.toFixed(1) }}</span>
                       </label>
-                      <input type="range" class="form-range" min="0" max="3" step="0.1" v-model="cohesionWeight" @input="updateForceWeights">
+                      <input type="range" class="form-range" min="0" max="3" step="0.1" v-model.number="cohesionWeight" @input="updateForceWeights">
                     </div>
 
                     <!-- Força de Alinhamento -->
@@ -633,7 +633,7 @@
                       <label class="form-label small fw-semibold text-primary">
                         Alinhamento: <span class="badge bg-primary">{{ alignmentWeight.toFixed(1) }}</span>
                       </label>
-                      <input type="range" class="form-range" min="0" max="3" step="0.1" v-model="alignmentWeight" @input="updateForceWeights">
+                      <input type="range" class="form-range" min="0" max="3" step="0.1" v-model.number="alignmentWeight" @input="updateForceWeights">
                     </div>
 
                     <hr class="my-3">
@@ -656,10 +656,10 @@
                       <label class="form-label small fw-semibold" style="color: var(--iscte-blue);">
                         Separação: <span class="badge bg-danger">{{ separationRadius }}%</span> do raio de percepção
                       </label>
-                      <input type="range" class="form-range" min="25" max="75" v-model="separationRadius" @input="updatePerceptionRadii">
+                      <input type="range" class="form-range" min="25" max="100" v-model="separationRadius" @input="updatePerceptionRadii">
                       <div class="d-flex justify-content-between small text-muted">
                         <span>25%</span>
-                        <span>75%</span>
+                        <span>100%</span>
                       </div>
                     </div>
 
@@ -1195,4 +1195,3 @@ export default {
   }
 }
 </script>
-
