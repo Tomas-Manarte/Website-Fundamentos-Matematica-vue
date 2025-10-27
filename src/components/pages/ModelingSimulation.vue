@@ -65,7 +65,7 @@
                   title="Controlo da Simulação"
                   :values="{ simulationRunning, fishCount, fishSpeed }"
                   :controls="randomMovementControls"
-                  reset-button-text="Reset & Reiniciar"
+                  reset-button-text="Reiniciar"
                   info-title="Como funciona"
                   @action="handleControlAction"
                   @update="handleControlUpdate">
@@ -154,7 +154,7 @@
                     <!-- Reiniciar -->
                     <div class="mb-3">
                       <button class="btn btn-iscte btn-sm w-100" @click="resetAllSimulations">
-                        <i class="bi bi-arrow-clockwise"></i> Reset & Reiniciar
+                        <i class="bi bi-arrow-clockwise"></i> Reiniciar
                       </button>
                     </div>
 
@@ -324,7 +324,7 @@
                   <!-- Reiniciar -->
                   <div class="mb-3">
                     <button class="btn btn-iscte btn-sm w-100" @click="resetCohesionSimulation">
-                      <i class="bi bi-arrow-clockwise"></i> Reset & Reiniciar
+                      <i class="bi bi-arrow-clockwise"></i> Reiniciar
                     </button>
                   </div>
 
@@ -570,7 +570,7 @@
                     <!-- Reiniciar -->
                     <div class="mb-3">
                       <button class="btn btn-iscte btn-sm w-100" @click="resetAllSimulations">
-                        Reset & Reiniciar
+                        Reiniciar
                       </button>
                     </div>
 
