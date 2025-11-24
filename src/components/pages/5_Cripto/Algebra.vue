@@ -7,7 +7,7 @@
 </template>
 
 <script>
-import AcademicSection from '../ui/AcademicSection.vue';
+import AcademicSection from '../../ui/AcademicSection.vue';
 
 export default {
   name: 'Algebra',

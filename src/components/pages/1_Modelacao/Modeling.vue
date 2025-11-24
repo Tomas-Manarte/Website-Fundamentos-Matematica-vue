@@ -355,9 +355,9 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-import AcademicSection from '../ui/AcademicSection.vue'
-import InfoBox from '../ui/InfoBox.vue'
-import Reference from '../ui/Reference.vue'
+import AcademicSection from '../../ui/AcademicSection.vue'
+import InfoBox from '../../ui/InfoBox.vue'
+import Reference from '../../ui/Reference.vue'
 
 const router = useRouter()
 const goToSimulation = () => router.push('/modeling-simulation')

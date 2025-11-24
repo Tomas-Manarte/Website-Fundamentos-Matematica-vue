@@ -736,11 +736,11 @@
  * IMPORTS - Componentes e bibliotecas
  * ============================================
  */
-import AcademicSection from '../ui/AcademicSection.vue';
-import InfoBox from '../ui/InfoBox.vue';
-import FormulaBox from '../math/FormulaBox.vue';
-import P5Component from '../p5/P5Component.vue';
-import SimulationControlPanel from '../p5/SimulationControlPanel.vue';
+import AcademicSection from '../../ui/AcademicSection.vue';
+import InfoBox from '../../ui/InfoBox.vue';
+import FormulaBox from '../../math/FormulaBox.vue';
+import P5Component from '../../p5/P5Component.vue';
+import SimulationControlPanel from '../../p5/SimulationControlPanel.vue';
 import p5 from 'p5';
 
 export default {

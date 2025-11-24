@@ -278,8 +278,8 @@
 </template>
 
 <script>
-import AcademicSection from '../ui/AcademicSection.vue';
-import InfoBox from '../ui/InfoBox.vue';
+import AcademicSection from '../../ui/AcademicSection.vue';
+import InfoBox from '../../ui/InfoBox.vue';
 
 export default {
   name: 'AlgebraSimulation',

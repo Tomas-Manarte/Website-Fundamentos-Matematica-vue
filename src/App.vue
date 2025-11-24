@@ -87,7 +87,7 @@ const currentSection = computed(() => {
 </script>
 
 <template>
-  <div class="app-layout d-flex flex-column min-vh-100">
+  <div class="app-layout">
     <Navbar @toggle-sidebar="toggleSidebar" />
     <!-- Fixed Sidebar (independente do grid) -->
     <Sidebar :sidebarOpen="sidebarOpen" :currentSection="currentSection" @navigate="handleNavigate" />

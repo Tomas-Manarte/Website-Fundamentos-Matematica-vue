@@ -330,8 +330,8 @@
 
 <script setup>
 import { ref, onMounted, nextTick } from 'vue'
-import AcademicSection from '../ui/AcademicSection.vue'
-import InfoBox from '../ui/InfoBox.vue'
+import AcademicSection from '../../ui/AcademicSection.vue'
+import InfoBox from '../../ui/InfoBox.vue'
 
 // Algoritmo de Euclides
 const euclidA = ref(252)

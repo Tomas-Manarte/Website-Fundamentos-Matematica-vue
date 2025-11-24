@@ -30,14 +30,14 @@
         </div>
         <div class="nav-item">
           <a href="#" class="nav-link" :class="{ active: currentSection === 'modeling-simulation-intro' }" @click.prevent="navigate('modeling-simulation-intro')">
-            <i class="bi bi-lightbulb-fill"></i>
-            <span>Simulação: Introdução</span>
+            <i class="bi bi-feather"></i>
+            <span>Boyds: Introdução</span>
           </a>
         </div>
         <div class="nav-item">
           <a href="#" class="nav-link" :class="{ active: currentSection === 'modeling-simulation' }" @click.prevent="navigate('modeling-simulation')">
             <i class="bi bi-water"></i>
-            <span>Simulação</span>
+            <span>Boyds: Simulação</span>
           </a>
         </div>
       </div>
@@ -48,19 +48,19 @@
         <div class="nav-item">
           <a href="#" class="nav-link" :class="{ active: currentSection === 'logic' }" @click.prevent="navigate('logic')">
             <i class="bi bi-puzzle"></i>
-            <span>Fundamentos de Lógica</span>
+            <span>Fundamentos de Lógica Boleana</span>
           </a>
         </div>
         <div class="nav-item">
           <a href="#" class="nav-link" :class="{ active: currentSection === 'logic-simulation-intro' }" @click.prevent="navigate('logic-simulation-intro')">
-            <i class="bi bi-lightbulb-fill"></i>
-            <span>Simulação: Introdução</span>
+            <i class="bi bi-door-closed-fill"></i>
+            <span>Monty Hall: Introdução</span>
           </a>
         </div>
         <div class="nav-item">
           <a href="#" class="nav-link" :class="{ active: currentSection === 'logic-simulation' }" @click.prevent="navigate('logic-simulation')">
-            <i class="bi bi-grid-3x3-gap-fill"></i>
-            <span>Simulação</span>
+            <i class="bi bi-door-open-fill"></i>
+            <span>Monty Hall: Simulação</span>
           </a>
         </div>
       </div>
@@ -123,13 +123,13 @@
         <div class="nav-item">
           <a href="#" class="nav-link" :class="{ active: currentSection === 'congruences-simulation-intro' }" @click.prevent="navigate('congruences-simulation-intro')">
             <i class="bi bi-lightbulb-fill"></i>
-            <span>Simulação: Introdução</span>
+            <span>Monty Hall: Introdução</span>
           </a>
         </div>
         <div class="nav-item">
           <a href="#" class="nav-link" :class="{ active: currentSection === 'congruences-simulation' }" @click.prevent="navigate('congruences-simulation')">
             <i class="bi bi-stopwatch-fill"></i>
-            <span>Simulação</span>
+            <span>Monty Hall: Simulação</span>
           </a>
         </div>
       </div>

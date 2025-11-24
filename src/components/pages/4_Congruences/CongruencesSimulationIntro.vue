@@ -141,8 +141,8 @@
 </template>
 
 <script setup>
-import AcademicSection from '../ui/AcademicSection.vue'
-import InfoBox from '../ui/InfoBox.vue'
+import AcademicSection from '../../ui/AcademicSection.vue'
+import InfoBox from '../../ui/InfoBox.vue'
 </script>
 
 <style scoped>
