@@ -16,11 +16,11 @@
         </p>
 
         <info-box type="definition" title="Enunciado do Problema">
-          <p><strong>Situação:</strong> Você está num programa de televisão e deve escolher uma de três portas fechadas. 
+          <p><strong>Situação:</strong> Um concorrente está num programa de televisão e deve escolher uma de três portas fechadas. 
           Atrás de uma porta está um carro (prémio), e atrás das outras duas estão cabras (sem valor).</p>
           
           <ol>
-            <li>Você escolhe uma porta (por exemplo, Porta 1)</li>
+            <li>O concorrente escolhe uma porta (por exemplo, Porta 1)</li>
             <li>O apresentador, que <strong>sabe o que está atrás de cada porta</strong>, abre uma das portas restantes 
             que contém uma cabra (por exemplo, Porta 3)</li>
             <li>O apresentador oferece: "Deseja <strong>trocar</strong> para a outra porta fechada (Porta 2) ou 
@@ -103,22 +103,22 @@
         <info-box type="info" title="Por que Trocar é Melhor?">
           <p><strong>Raciocínio Simples:</strong></p>
           
-          <p>1. <strong>Probabilidade Inicial:</strong> Quando você escolhe uma porta, tem 1/3 de chance de estar certa 
-          e 2/3 de chance de estar errada.</p>
+          <p>1. <strong>Probabilidade Inicial:</strong> Quando o concorrente escolhe uma porta, tem 1/3 de probabilidade de estar certa 
+          e 2/3 de probabilidade de estar errado.</p>
           
           <p>2. <strong>Informação Revelada:</strong> O apresentador <em>sempre</em> abre uma porta com cabra entre as 
-          duas que você não escolheu. Esta ação não é aleatória - ele está eliminando estrategicamente uma opção ruim.</p>
+          duas que o concorrente não escolheu. Esta ação não é aleatória — o apresentador está a eliminar estrategicamente uma porta sem valor.</p>
           
-          <p>3. <strong>Concentração de Probabilidade:</strong> Se inicialmente você tinha 2/3 de chance de ter escolhido 
+          <p>3. <strong>Concentração de Probabilidade:</strong> Se inicialmente o concorrente tinha 2/3 de probabilidade de ter escolhido 
           errado, essa probabilidade de 2/3 agora se concentra na porta restante não escolhida.</p>
 
           <hr />
 
           <p><strong>Analogia com 100 Portas:</strong></p>
           <p class="small">
-            Imagine que existem 100 portas. Você escolhe uma (1% de chance de acertar). O apresentador então abre 98 
+            Imagine que existem 100 portas. O concorrente escolhe uma (1% de probabilidade de acertar). O apresentador abre então 98 
             portas com cabras, deixando apenas a sua escolha e uma outra porta. Faz sentido trocar? A resposta torna-se 
-            óbvia: sua escolha inicial tinha 1% de chance, enquanto a porta restante concentra os outros 99% de 
+            óbvia: a escolha inicial tinha 1% de probabilidade, enquanto a porta restante concentra os outros 99% de 
             probabilidade!
           </p>
         </info-box>
@@ -224,21 +224,7 @@
         </info-box>
       </academic-section>
 
-      <info-box type="note" title="Explore a Simulação Interativa">
-        <p>
-          Experimente o problema de Monty Hall através da nossa simulação interativa. Jogue múltiplas vezes
-          usando ambas as estratégias e veja as estatísticas acumuladas confirmando a análise matemática.
-        </p>
-        <p class="small text-muted">
-          A simulação permite visualizar empiricamente as probabilidades e compreender por que trocar é a 
-          estratégia ótima.
-        </p>
-        <div class="mt-3">
-          <button class="btn btn-iscte" @click="goToSimulation">
-            <i class="bi bi-play-circle me-2"></i>Explorar Simulação do Monty Hall
-          </button>
-        </div>
-      </info-box>
+      <!-- A simulação foi incorporada na página principal da simulação; botão de exploração removido. -->
 
       <academic-section title="Referências" :level="2" :numbered="true">
         <reference
@@ -291,22 +277,18 @@
   </div>
 </template>
 
-<script setup>
-import { useRouter } from 'vue-router'
+<script>
 import AcademicSection from '../../ui/AcademicSection.vue'
 import InfoBox from '../../ui/InfoBox.vue'
 import Reference from '../../ui/Reference.vue'
 
-const router = useRouter()
-
-const goToSimulation = () => {
-  router.push('/logic-simulation')
-}
-</script>
-
-<script>
 export default {
-  name: 'LogicSimIntro'
+  name: 'LogicSimIntro',
+  components: {
+    AcademicSection,
+    InfoBox,
+    Reference
+  }
 }
 </script>
 

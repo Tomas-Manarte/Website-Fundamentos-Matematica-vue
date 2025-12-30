@@ -50,7 +50,6 @@ function handleNavigate(section) {
     'modeling-simulation': '/modeling-simulation',
     // 2. Lógica Matemática
     logic: '/logic',
-    'logic-simulation-intro': '/logic-simulation-intro',
     'logic-simulation': '/logic-simulation',
     // 3. Relações, Partições e Recorrência
     relations: '/relations',

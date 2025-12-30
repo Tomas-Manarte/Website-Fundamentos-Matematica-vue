@@ -8,7 +8,6 @@ import Algebra from './components/pages/5_Cripto/Algebra.vue'
 import AlgebraSimulationIntro from './components/pages/5_Cripto/AlgebraSimulationIntro.vue'
 import AlgebraSimulation from './components/pages/5_Cripto/AlgebraSimulation.vue'
 import Logic from './components/pages/2_Logic/Logic.vue'
-import LogicSimulationIntro from './components/pages/2_Logic/LogicSimIntro.vue'
 import LogicSimulation from './components/pages/2_Logic/LogicMontyHall.vue'
 import Relations from './components/pages/3_Conjuntos/Relations.vue'
 import RelationsSimulationIntro from './components/pages/3_Conjuntos/RelationsSimulationIntro.vue'
@@ -33,7 +32,6 @@ const routes = [
   { path: '/algebra-simulation-intro', name: 'algebra-simulation-intro', component: AlgebraSimulationIntro },
   { path: '/algebra-simulation', name: 'algebra-simulation', component: AlgebraSimulation },
   { path: '/logic', name: 'logic', component: Logic },
-  { path: '/logic-simulation-intro', name: 'logic-simulation-intro', component: LogicSimulationIntro },
   { path: '/logic-simulation', name: 'logic-simulation', component: LogicSimulation },
   { path: '/relations', name: 'relations', component: Relations },
   { path: '/relations-simulation-intro', name: 'relations-simulation-intro', component: RelationsSimulationIntro },

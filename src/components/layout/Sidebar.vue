@@ -52,15 +52,9 @@
           </a>
         </div>
         <div class="nav-item">
-          <a href="#" class="nav-link" :class="{ active: currentSection === 'logic-simulation-intro' }" @click.prevent="navigate('logic-simulation-intro')">
-            <i class="bi bi-door-closed-fill"></i>
-            <span>Monty Hall: Introdução</span>
-          </a>
-        </div>
-        <div class="nav-item">
           <a href="#" class="nav-link" :class="{ active: currentSection === 'logic-simulation' }" @click.prevent="navigate('logic-simulation')">
             <i class="bi bi-door-open-fill"></i>
-            <span>Monty Hall: Simulação</span>
+            <span>Monty Hall: Introdução & Simulação</span>
           </a>
         </div>
       </div>
