@@ -1,12 +1,17 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 // Imports das paginas
+// Nota de reorganização: a numeração dos módulos no site foi atualizada para
+// ficar consistente com o enunciado.
+// - Módulo 4 (Estruturas Algébricas e Morfismos) usa as páginas de Álgebra
+//   (os ficheiros internos mantêm a sua localização actual no repositório).
+// - Módulo 5 (Congruências e Aritmética Modular) usa as páginas de Congruências.
 import HomePage from './components/pages/HomePage.vue'
 import AboutPage from './components/pages/AboutPage.vue'
 import References from './components/pages/References.vue'
-import Algebra from './components/pages/5_Cripto/Algebra.vue'
-import AlgebraSimulationIntro from './components/pages/5_Cripto/AlgebraSimulationIntro.vue'
-import AlgebraSimulation from './components/pages/5_Cripto/AlgebraSimulation.vue'
+import Algebra from './components/pages/4_AlgebraicStructures/Algebra.vue'
+import AlgebraSimulationIntro from './components/pages/4_AlgebraicStructures/AlgebraSimulationIntro.vue'
+import AlgebraSimulation from './components/pages/4_AlgebraicStructures/AlgebraSimulation.vue'
 import Logic from './components/pages/2_Logic/Logic.vue'
 import LogicSimulation from './components/pages/2_Logic/LogicMontyHall.vue'
 import RelationsIntro from './components/pages/3_Relations/RelationIntro.vue'
@@ -16,9 +21,8 @@ import Modeling from './components/pages/1_Modelacao/Modeling.vue'
 import ModelingSimulation from './components/pages/1_Modelacao/ModelingSimulation.vue'
 import ModelingSimulationIntro from './components/pages/1_Modelacao/ModelingSimulationIntro.vue'
 import DivisibilityEuclidPrimes from './components/pages/6_Euclides/DivisibilityEuclidPrimes.vue'
-import CongruencesModularArithmetic from './components/pages/4_Congruences/CongruencesModularArithmetic.vue'
-import CongruencesSimulationIntro from './components/pages/4_Congruences/CongruencesSimulationIntro.vue'
-import CongruencesSimulation from './components/pages/4_Congruences/CongruencesSimulation.vue'
+import CongruencesModularArithmetic from './components/pages/5_Congruences/CongruencesModularArithmetic.vue'
+import CongruencesSimulation from './components/pages/5_Congruences/CongruencesSimulation.vue'
 import DivisibilitySimulationIntro from './components/pages/6_Euclides/DivisibilitySimulationIntro.vue'
 import DivisibilitySimulation from './components/pages/6_Euclides/DivisibilitySimulation.vue'
 
@@ -40,7 +44,7 @@ const routes = [
   { path: '/modeling-simulation-intro', name: 'modeling-simulation-intro', component: ModelingSimulationIntro },
   { path: '/modeling-simulation', name: 'modeling-simulation', component: ModelingSimulation },
   { path: '/congruences-modular-arithmetic', name: 'congruences', component: CongruencesModularArithmetic },
-  { path: '/congruences-simulation-intro', name: 'congruences-simulation-intro', component: CongruencesSimulationIntro },
+  { path: '/congruences-simulation-intro', name: 'congruences-simulation-intro', component: CongruencesSimulation },
   { path: '/congruences-simulation', name: 'congruences-simulation', component: CongruencesSimulation },
   { path: '/divisibility-euclid-primes', name: 'divisibility', component: DivisibilityEuclidPrimes },
   { path: '/divisibility-simulation-intro', name: 'divisibility-simulation-intro', component: DivisibilitySimulationIntro },

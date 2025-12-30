@@ -55,6 +55,7 @@ function handleNavigate(section) {
     relations: '/relations',
     'relations-simulation-intro': '/relations-simulation-intro',
     'relations-simulation': '/relations-simulation',
+    'ponto-fixo': '/ponto-fixo',
     // 4. Estruturas Algébricas e Morfismos
     algebra: '/algebra',
     'algebra-simulation-intro': '/algebra-simulation-intro',

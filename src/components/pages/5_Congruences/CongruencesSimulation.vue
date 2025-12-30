@@ -274,6 +274,7 @@
         Fundamentos Teóricos
       </router-link>
     </div>
+    
   </div>
 </template>
 
