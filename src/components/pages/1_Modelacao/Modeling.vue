@@ -23,14 +23,7 @@
           previsão de processos naturais, tecnológicos e sociais.
         </p>
 
-        <p>
-          A literatura científica internacional consolidada (Blum & Niss, 1991; Blum et al., 2007; Matos, 1995)
-          estabelece que a modelação matemática constitui um processo científico fundamental que envolve a
-          construção sistemática de representações matemáticas de fenómenos reais. Esta abordagem metodológica
-          permite não apenas a compreensão teórica de sistemas complexos, mas também a capacidade de fazer
-          previsões quantitativas e desenvolver estratégias de controlo e optimização baseadas em evidência
-          matemática rigorosa.
-        </p>
+        <!-- parágrafo redundante removido: o tema já está exposto anteriormente -->
 
         <h4 class="text-dark mb-3">Metodologia Científica</h4>
         <p>

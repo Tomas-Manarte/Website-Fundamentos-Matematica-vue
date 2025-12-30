@@ -18,6 +18,8 @@ export default function fishSeparation2(p) {
       this.acceleration = p.createVector(0, 0);
       this.maxSpeed = maxSpeed;
       this.maxForce = 0.1;
+      this.size = 16;
+      this.radius = 8;
       this.tailAngle = 0;
       this.tailWiggleSpeed = 0.25;
       this.tailWiggleAmplitude = p.radians(30);
@@ -42,14 +44,14 @@ export default function fishSeparation2(p) {
       p.endShape(p.CLOSE);
       p.pop();
       p.pop();
-      // draw repulsion radius if requested
+      // draw repulsion radius if requested (use diameter)
       if (showRepulsionRadius) {
         p.push();
         p.noFill();
         p.stroke(255, 100, 100, 80);
         p.strokeWeight(1);
         let repulsionRadius = repulsionBase * repulsionRadiusMultiplier;
-        p.circle(this.position.x, this.position.y, repulsionRadius);
+        p.circle(this.position.x, this.position.y, repulsionRadius * 2);
         p.pop();
       }
     }
@@ -70,7 +72,8 @@ export default function fishSeparation2(p) {
       let repulsionRadius = repulsionBase * repulsionRadiusMultiplier;
       for (let other of fishes) {
         let d = p5.Vector.dist(this.position, other.position);
-        if (other !== this && d < repulsionRadius) {
+        let effective = repulsionRadius + this.radius + (other.radius || 8);
+        if (other !== this && d < effective) {
           let diff = p5.Vector.sub(this.position, other.position);
           diff.div(d * d);
           steer.add(diff);

@@ -28,6 +28,7 @@
             </div>
           </div>
         </div>
+        
         <info-box type="note" title="Contexto Histórico">
           <p><strong>Século XIX:</strong> A lógica era principalmente estudada como parte da filosofia. Boole foi pioneiro ao aplicar métodos matemáticos rigorosos ao raciocínio lógico.</p>
           <p><strong>Inspiração:</strong> Boole queria criar uma "matemática do pensamento", onde as leis da lógica pudessem ser expressas através de equações algébricas simples.</p>
@@ -57,13 +58,14 @@
             <li><strong>Negação:</strong> ¬p ou ~p ("não p")</li>
             <li><strong>Conjunção:</strong> p ∧ q ("p e q")</li>
             <li><strong>Disjunção:</strong> p ∨ q ("p ou q")</li>
+            <li><strong>Disjunção exclusiva:</strong> p ⊕ q ("p ou exclusivo q")</li>
             <li><strong>Implicação:</strong> p → q ("se p então q")</li>
             <li><strong>Equivalência:</strong> p ↔ q ("p se e somente se q")</li>
           </ul>
         </info-box>
       </academic-section>
 
-      <academic-section title="Simbologia" :level="2">
+      <academic-section title="Simbologia" :level="2" class="simbologia-section">
         <div class="row">
           <div class="col-md-6 mb-4">
             <info-box type="formula" title="Negação (¬)">
@@ -101,8 +103,8 @@
           </div>
         </div>
 
-        <div class="row">
-          <div class="col-md-6 mb-4">
+        <div class="row align-items-stretch simbologia-row">
+          <div class="col-md-6 mb-4 d-flex">
             <info-box type="formula" title="Disjunção (∨)">
               <p>A disjunção é falsa apenas quando ambas as proposições são falsas:</p>
               <div class="table-responsive">
@@ -120,7 +122,7 @@
               </div>
             </info-box>
           </div>
-          <div class="col-md-6 mb-4">
+          <div class="col-md-6 mb-4 d-flex">
             <info-box type="formula" title="Implicação (→)">
               <p>A implicação é falsa apenas quando o antecedente é verdadeiro e o consequente é falso:</p>
               <div class="table-responsive">
@@ -139,20 +141,64 @@
             </info-box>
           </div>
         </div>
-      </academic-section>
 
+        <div class="row align-items-stretch simbologia-row">
+          <div class="col-md-6 mb-4 d-flex">
+            <info-box type="formula" title="Disjunção Exclusiva (XOR, ⊕)">
+              <p>O XOR é verdadeiro quando exactamente uma das proposições é verdadeira.</p>
+              <p><strong>Equivalências úteis:</strong></p>
+              <ul>
+                <li>A ⊕ B ≡ (A ∨ B) ∧ ¬(A ∧ B)</li>
+                <li>A ⊕ B ≡ (A ∧ ¬B) ∨ (¬A ∧ B)</li>
+                <li>A ⊕ B ≡ A + B (mod 2)</li>
+              </ul>
+              <div class="table-responsive">
+                <table class="table table-sm table-bordered">
+                  <thead class="table-primary"><tr><th>A</th><th>B</th><th>A ⊕ B</th></tr></thead>
+                  <tbody>
+                    <tr><td>V</td><td>V</td><td>F</td></tr>
+                    <tr><td>V</td><td>F</td><td>V</td></tr>
+                    <tr><td>F</td><td>V</td><td>V</td></tr>
+                    <tr><td>F</td><td>F</td><td>F</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </info-box>
+          </div>
+          <div class="col-md-6 mb-4 d-flex">
+            <info-box type="formula" title="Equivalência / XNOR (↔, ⊙)">
+              <p>A equivalência (ou XNOR) é verdadeira quando ambas as proposições têm o mesmo valor de verdade.</p>
+              <div class="table-responsive">
+                <table class="table table-sm table-bordered">
+                  <thead class="table-primary"><tr><th>A</th><th>B</th><th>A ↔ B</th></tr></thead>
+                  <tbody>
+                    <tr><td>V</td><td>V</td><td>V</td></tr>
+                    <tr><td>V</td><td>F</td><td>F</td></tr>
+                    <tr><td>F</td><td>V</td><td>F</td></tr>
+                    <tr><td>F</td><td>F</td><td>V</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </info-box>
+          </div>
+        </div>
+        
+
+      </academic-section>
 
       <academic-section title="Construtor de Tabelas de Verdade" :level="2">
         <info-box type="note" title="Como usar">
-          <p>Insira uma expressão lógica usando as variáveis p, q, r e os operadores:</p>
+          <p>Insira uma expressão lógica usando as variáveis p e q e os operadores (sintaxe para a calculadora):</p>
           <ul class="mb-2">
-            <li><strong>¬</strong> ou <strong>~</strong> para negação</li>
-            <li><strong>∧</strong> ou <strong>&</strong> para conjunção (E)</li>
-            <li><strong>∨</strong> ou <strong>|</strong> para disjunção (OU)</li>
-            <li><strong>→</strong> ou <strong>></strong> para implicação</li>
-            <li><strong>↔</strong> ou <strong>=</strong> para equivalência</li>
+            <li><strong>!</strong> para negação</li>
+            <li><strong>&</strong> para conjunção (E)</li>
+            <li><strong>|</strong> para disjunção (OU)</li>
+            <li><strong>&gt;</strong> para implicação (se ... então ...)</li>
+            <li><strong>=</strong> para equivalência (se e somente se)</li>
+            <li><strong>xor</strong> para disjunção exclusiva (XOR)</li>
+            <li><strong>nxor</strong> para negação da disjunção exclusiva (XNOR / equivalência)</li>
           </ul>
-          <p class="small text-muted">Exemplo: (p ∧ q) → r</p>
+          <p class="small text-muted">Exemplo: (p & q) &gt; p    ou    p xor q</p>
         </info-box>
 
         <div class="row mb-4">
@@ -164,7 +210,7 @@
                 class="form-control" 
                 id="logicFormula"
                 v-model="currentFormula"
-                placeholder="Exemplo: (p ∧ q) → r"
+                placeholder="Exemplo: (p & q) > p  ou  p xor q"
                 @input="updateTruthTable">
             </div>
           </div>
@@ -176,9 +222,6 @@
               
               <input type="checkbox" class="btn-check" id="var-q" v-model="variables.q" @change="updateTruthTable">
               <label class="btn btn-outline-primary" for="var-q">q</label>
-              
-              <input type="checkbox" class="btn-check" id="var-r" v-model="variables.r" @change="updateTruthTable">
-              <label class="btn btn-outline-primary" for="var-r">r</label>
             </div>
           </div>
         </div>
@@ -242,8 +285,7 @@ export default {
       currentFormula: '',
       variables: {
         p: true,
-        q: true,
-        r: false
+        q: true
       },
       truthTable: [],
       formulaAnalysis: ''
@@ -290,22 +332,35 @@ export default {
     evaluateFormula(formula, values) {
       if (!formula) return null;
 
-      // Replace logical symbols with JavaScript operators
+      // Normalize common logical tokens to JavaScript-friendly operators
+      // Calculator symbols to support: ! & | > = xor nxor
       let jsFormula = formula
+        // negation: accept ¬ or ~ (map to '!')
         .replace(/¬|~/g, '!')
+        // textual operators -> map to placeholders to avoid collisions
+        .replace(/\bxor\b/gi, '__XOR__')
+        .replace(/\bnxor\b/gi, '__NXOR__')
+        // conjunction (AND)
         .replace(/∧|&/g, '&&')
+        // disjunction (OR)
         .replace(/∨|\|/g, '||')
-        .replace(/→|>/g, ' <= ') // p → q is equivalent to !p || q, which is !(p && !q)
-        .replace(/↔|=/g, ' === ');
+        // implication placeholder
+        .replace(/→|>/g, '__IMPL__')
+        // equivalence placeholder
+        .replace(/↔|=/g, '__EQUIV__');
 
-      // Handle implication properly
-      jsFormula = jsFormula.replace(/(\w+)\s*<=\s*(\w+)/g, '(!$1 || $2)');
-
-      // Replace variables with their values
+      // Replace variables with their boolean values (true/false)
       Object.keys(values).forEach(variable => {
         const regex = new RegExp(`\\b${variable}\\b`, 'g');
         jsFormula = jsFormula.replace(regex, values[variable]);
       });
+
+      // Now expand placeholders into safe JS subexpressions
+      // Handle implication where operands can be simple variables or parenthesized expressions
+      jsFormula = jsFormula.replace(/(\([^()]*\)|\w+)\s*__IMPL__\s*(\([^()]*\)|\w+)/g, '(!$1 || $2)');
+      jsFormula = jsFormula.replace(/(\w+)\s*__XOR__\s*(\w+)/gi, '($1 !== $2)');
+      jsFormula = jsFormula.replace(/(\w+)\s*__NXOR__\s*(\w+)/gi, '($1 === $2)');
+      jsFormula = jsFormula.replace(/(\w+)\s*__EQUIV__\s*(\w+)/g, '($1 === $2)');
 
       try {
         // eslint-disable-next-line no-eval
@@ -344,4 +399,79 @@ export default {
 .researcher-profile img:hover {
   transform: scale(1.03);
 }
+
+/* Ensure simbologia boxes have equal height and nicer visuals */
+.simbologia-row .col-md-6 {
+  display: flex;
+}
+.simbologia-row :deep(.card) {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(20,30,60,0.06);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.simbologia-row :deep(.card-header) {
+  background: linear-gradient(90deg, #f6f9ff, #eef6ff);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  color: #073763;
+  font-weight: 600;
+}
+.simbologia-row :deep(.card-body) {
+  padding: 0.8rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.simbologia-row :deep(.table-responsive) {
+  flex: 1 1 auto;
+  min-height: 70px;
+}
+.simbologia-row :deep(table) {
+  margin-bottom: 0;
+}
+.simbologia-row info-box {
+  width: 100%;
+}
+
+/* Stronger, section-scoped equal-sizing rules */
+.simbologia-section .col-md-6 {
+  display: flex;
+}
+.simbologia-section :deep(.card) {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+.simbologia-section :deep(.card-body) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+.simbologia-section :deep(.table-responsive) {
+  flex: 1 1 auto;
+}
+.simbologia-section :deep(.info-box) {
+  width: 100%;
+}
+
+/* Smaller table header and compact rows for simbologia boxes */
+.simbologia-row :deep(.table-sm thead th) {
+  font-size: 0.9rem;
+  background: rgba(66,133,244,0.08) !important;
+}
+.simbologia-row :deep(.table-sm td) {
+  padding: 0.45rem 0.6rem;
+  vertical-align: middle;
+}
+
+/* Improve spacing of formula lists */
+.simbologia-row :deep(.table-responsive) + ul {
+  margin-top: 0.4rem;
+}
+
 </style>

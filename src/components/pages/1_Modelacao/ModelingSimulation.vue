@@ -8,19 +8,17 @@
       <!-- Intro -->
       <academic-section title="Aplicação de Movimento com Forças Aleatórias" :level="2" section-number="0" :numbered="true">
         <p>Antes de aplicarmos as três regras dos cardumes, vamos observar como os peixes se comportam com <strong>movimentos completamente aleatórios</strong>. Isto demonstra a importância das regras de coordenação que veremos a seguir.</p>
-        <p>Cada peixe move-se de acordo com a <strong>equação fundamental de movimento</strong> (integração Euler semissimplética), mas com direções aleatórias:</p>
+        <p>Nesta secção mostramos o comportamento de movimento completamente aleatório: cada peixe recebe uma força aleatória por frame, sem interação com vizinhos.</p>
         <formula-box
-          title="Equação de Movimento (integração)"
-          formula="\mathbf{a}_i^t = \text{clip}\left(\frac{1}{m}\mathbf{f}_i^{\text{total}}, a_{\text{max}}\right) \\ \mathbf{v}_i^{t+1} = \text{clip}\left(\mathbf{v}_i^t + \mathbf{a}_i^t \Delta t, v_{\text{min}}, v_{\text{max}}\right) \\ \mathbf{x}_i^{t+1} = \mathbf{x}_i^t + \mathbf{v}_i^{t+1} \Delta t"
-          description="Para maior estabilidade numérica usa-se Euler semissimplético (a posição usa a nova velocidade). A aceleração é limitada e a velocidade tem limites mínimo e máximo."
+          title="Movimento Aleatório (por frame)"
+          formula="\mathbf{a}_i = \mathbf{f}_i^{\text{rand}} \\ \mathbf{v}_i \leftarrow \operatorname{limit}(\mathbf{v}_i + \mathbf{a}_i, v_{\max}) \\ \mathbf{x}_i \leftarrow \mathbf{x}_i + \mathbf{v}_i"
+          description="Força aleatória aplicada a cada frame (nenhuma regra social activa). Integração explícita com limite de velocidade `v_max`."
           :variables="[
-            { symbol: 'a_i^t', description: 'Aceleração do peixe i no passo t (limitada por a_max)' },
-            { symbol: 'f_i^{total}', description: 'Força total = w_s f_sep + w_c f_coh + w_a f_ali' },
-            { symbol: 'm', description: 'Massa do peixe (tipicamente m = 1)' },
-            { symbol: 'v_i^{t+1}', description: 'Nova velocidade (limitada entre v_min e v_max)' },
-            { symbol: 'x_i^{t+1}', description: 'Nova posição (usa a velocidade já atualizada)' },
-            { symbol: 'clip(v, min, max)', description: 'Limita v ao intervalo [min, max]' },
-            { symbol: 'Δt', description: 'Intervalo de tempo discreto (tipicamente 1/60s)' }
+            { symbol: 'f_i^{rand}', description: 'Força aleatória aplicada ao peixe i em cada frame' },
+            { symbol: 'a_i', description: 'Aceleração resultante (a_i = f_i^{rand}, massa=1)' },
+            { symbol: 'v_i', description: 'Velocidade do peixe i após aplicação do limite v_max' },
+            { symbol: 'x_i', description: 'Posição do peixe i' },
+            { symbol: 'v_{max}', description: 'Velocidade máxima (controlada por `fishSpeed` / `maxSpeed`)' }
           ]"
           display-mode="block"
           :numbered="true">
@@ -89,19 +87,17 @@
         section-number="1"
         :numbered="true">
         
-        <p>A primeira regra é intuitiva: <strong>"Evitar colisão com os vizinhos"</strong>. Cada peixe deve evitar colidir com outros peixes próximos, aplicando uma força repulsiva inversamente proporcional à distância ao quadrado.</p>
-        
+        <p>A primeira regra é: <strong>"Evitar colisão com vizinhos próximos"</strong>. Implementamos uma força repulsiva simples somando vectores que apontam para longe dos vizinhos mais próximos.</p>
+
         <formula-box
-          title="Força de Separação"
-          formula="S_i = \{j \neq i: \|\mathbf{x}_j - \mathbf{x}_i\| < r_s\} \\ \mathbf{f}_i^{\text{sep}} = k_s \sum_{j \in S_i} \frac{\mathbf{x}_i - \mathbf{x}_j}{\|\mathbf{x}_i - \mathbf{x}_j\|^2 + \varepsilon}"
-          description="Define primeiro o conjunto de vizinhos próximos dentro do raio de separação, depois calcula a força repulsiva com ganho k_s."
+          title="Força de Separação (modelo de Reynolds)"
+          formula="N_i = \{j \neq i:\ |\mathbf{x}_j - \mathbf{x}_i| < r_{sep}\} \\ \mathbf{f}_i^{\text{sep}} = k_{s} \sum_{j\in N_i} \frac{\mathbf{x}_i - \mathbf{x}_j}{\|\mathbf{x}_i - \mathbf{x}_j\|}"
+          description="Soma vetores unitários que apontam para longe de cada vizinho próximo e multiplica pelo ganho k_s. r_{sep} é o raio de separação (percentagem do raio de percepção)."
           :variables="[
-            { symbol: 'S_i', description: 'Conjunto de vizinhos próximos (dentro do raio r_s)' },
-            { symbol: 'r_s', description: 'Raio de separação (≈ 25 pixels)' },
-            { symbol: 'k_s', description: 'Ganho de separação (intensidade da repulsão)' },
-            { symbol: 'x_i - x_j', description: 'Vetor que aponta de j para i (direção de fuga)' },
-            { symbol: '||x_i - x_j||²', description: 'Distância ao quadrado (força mais intensa quando muito perto)' },
-            { symbol: 'ε', description: 'Constante pequena (≈ 0.01) para evitar divisão por zero' }
+            { symbol: 'N_i', description: 'Vizinhos dentro do raio de separação r_{sep}' },
+            { symbol: 'r_{sep}', description: 'Raio de separação (definido como percentagem do `perceptionRadius`) ' },
+            { symbol: 'k_s', description: 'Ganho de separação (intensidade da força repulsiva, ligado a `separationWeight`)' },
+            { symbol: 'x_i - x_j', description: 'Vetor que aponta de j para i (direção de fuga), normalizado na soma' }
           ]"
           display-mode="block"
           :numbered="true">
@@ -251,14 +247,14 @@
         
         <formula-box
           title="Força de Coesão"
-          formula="\mathbf{C}_i = \frac{1}{|N_i|}\sum_{j \in N_i} \mathbf{x}_j \\ \mathbf{f}_i^{\text{coh}} = k_c (\mathbf{C}_i - \mathbf{x}_i)"
-          description="Calcula primeiro o centro de massa dos vizinhos, depois aplica uma força proporcional ao ganho k_c na direção do centro."
+          formula="\mathbf{C}_i = \dfrac{1}{|N_i|}\sum_{j \in N_i} \mathbf{x}_j \\ \mathbf{f}_i^{\text{coh}} = k_c\, (\mathbf{C}_i - \mathbf{x}_i)"
+          description="Centro de massa dos vizinhos seguido por uma força proporcional ao vetor que aponta para esse centro (ganho k_c)."
           :variables="[
             { symbol: 'C_i', description: 'Centro de massa dos vizinhos próximos' },
-            { symbol: 'N_i', description: 'Conjunto de vizinhos próximos (raio de percepção)' },
-            { symbol: 'k_c', description: 'Ganho de coesão (intensidade da atração)' },
-            { symbol: 'C_i - x_i', description: 'Vetor que aponta para o centro do grupo' },
-            { symbol: '|N_i|', description: 'Número de vizinhos próximos' }
+            { symbol: 'N_i', description: 'Conjunto de vizinhos dentro do raio de percepção (`perceptionRadius`)' },
+            { symbol: 'k_c', description: 'Ganho de coesão (correspondente a `cohesionWeight`) ' },
+            { symbol: 'C_i - x_i', description: 'Vetor que aponta de x_i para o centro C_i' },
+            { symbol: '|N_i|', description: 'Número de vizinhos considerados' }
           ]"
           display-mode="block"
           :numbered="true">
@@ -439,11 +435,11 @@
                     <div class="form-check">
                       <input class="form-check-input" 
                              type="checkbox" 
-                             id="showCohesionCenter"
-                             v-model="showCohesionCenter"
-                             @change="toggleCohesionCenter">
-                      <label class="form-check-label small" for="showCohesionCenter">
-                        <i class="bi bi-eye text-danger"></i> Mostrar Centro de Coesão
+                             id="showRepulsionRadius"
+                             v-model="showRepulsionRadius"
+                             @change="toggleRepulsionRadius">
+                      <label class="form-check-label small" for="showRepulsionRadius">
+                        <i class="bi bi-eye text-danger"></i> Mostrar Raios de Repulsão
                       </label>
                     </div>
                   </div>
@@ -478,15 +474,14 @@
         
         <formula-box
           title="Força de Alinhamento"
-          formula="\bar{\mathbf{v}}_i = \frac{1}{|N_i|}\sum_{j \in N_i}\mathbf{v}_j \\ \mathbf{f}_i^{\text{ali}} = k_a (\bar{\mathbf{v}}_i - \mathbf{v}_i)"
-          description="Calcula primeiro a velocidade média dos vizinhos, depois aplica uma força proporcional ao ganho k_a para alinhar as direções. Formulação alternativa com tempo de relaxação: f = (m/t_ali)(v̄ - v)."
+          formula="\bar{\mathbf{v}}_i = \dfrac{1}{|N_i|}\sum_{j \in N_i}\mathbf{v}_j \\ \mathbf{f}_i^{\text{ali}} = k_a\, (\bar{\mathbf{v}}_i - \mathbf{v}_i)"
+          description="Velocidade média dos vizinhos seguida por uma força que puxa a velocidade atual na direção da média (ganho k_a)."
           :variables="[
-            { symbol: 'v̄_i', description: 'Velocidade média dos vizinhos próximos' },
-            { symbol: 'N_i', description: 'Conjunto de vizinhos próximos (raio de alinhamento)' },
-            { symbol: 'k_a', description: 'Ganho de alinhamento (intensidade da sincronização)' },
-            { symbol: 'v̄_i - v_i', description: 'Diferença para alinhar com a velocidade média' },
-            { symbol: '|N_i|', description: 'Número de vizinhos próximos' },
-            { symbol: 't_{ali}', description: 'Alternativa: tempo de relaxação (k_a ≈ m/t_ali)' }
+            { symbol: '\\bar{\\mathbf{v}}_i', description: 'Velocidade média dos vizinhos (magnitude e direção)' },
+            { symbol: 'N_i', description: 'Vizinhos dentro do raio de percepção (`perceptionRadius`)' },
+            { symbol: 'k_a', description: 'Ganho de alinhamento (correspondente a `alignmentWeight`) ' },
+            { symbol: '\\bar{\\mathbf{v}}_i - \\mathbf{v}_i', description: 'Vetor diferença para alinhar a velocidade' },
+            { symbol: '|N_i|', description: 'Número de vizinhos considerados' }
           ]"
           display-mode="block"
           :numbered="true">
@@ -698,14 +693,14 @@
         
         <formula-box
           title="Força Total Resultante"
-          formula="\mathbf{f}^{\text{total}}_i = w_s \cdot \mathbf{f}^{\text{sep}}_i + w_c \cdot \mathbf{f}^{\text{coh}}_i + w_a \cdot \mathbf{f}^{\text{ali}}_i"
-          description="Combinação linear das três forças básicas, cada uma multiplicada pelo seu peso respectivo. Os pesos w_s, w_c, w_a podem ser interpretados como os ganhos k_s, k_c, k_a das fórmulas individuais."
+          formula="\mathbf{f}^{\text{total}}_i = w_s\, \mathbf{f}^{\text{sep}}_i + w_c\, \mathbf{f}^{\text{coh}}_i + w_a\, \mathbf{f}^{\text{ali}}_i"
+          description="Combinação linear das três forças básicas; os pesos w_s, w_c, w_a correspondem aos controlos `separationWeight`, `cohesionWeight` e `alignmentWeight`."
           :variables="[
             { symbol: 'f^{total}_i', description: 'Força resultante aplicada ao peixe i' },
-            { symbol: 'w_s', description: 'Peso da separação (tipicamente mais alto ≈ 1.5)' },
-            { symbol: 'w_c', description: 'Peso da coesão (≈ 1.0)' },
-            { symbol: 'w_a', description: 'Peso do alinhamento (≈ 1.0)' },
-            { symbol: 'f^{sep}, f^{coh}, f^{ali}', description: 'Forças de separação, coesão e alinhamento' }
+            { symbol: 'w_s', description: 'Peso da separação (controlado por `separationWeight`)' },
+            { symbol: 'w_c', description: 'Peso da coesão (controlado por `cohesionWeight`)' },
+            { symbol: 'w_a', description: 'Peso do alinhamento (controlado por `alignmentWeight`)' },
+            { symbol: 'f^{sep}, f^{coh}, f^{ali}', description: 'Forças de separação, coesão e alinhamento calculadas como descrito nas secções anteriores' }
           ]"
           display-mode="block"
           :numbered="true">
@@ -790,7 +785,6 @@ export default {
       cohesionPerceptionRadius: 60,  // Aumentado
       cohesionRepulsionRadiusMultiplier: 0.5, // Controlo do raio de repulsão
       showCohesionPerceptionRadius: false,
-      showCohesionCenter: false,
       
       // ========== CONTROLOS INDIVIDUAIS ==========
       // (Sem controlos individuais atualmente implementados)
@@ -1155,12 +1149,11 @@ export default {
     },
 
     /**
-     * Liga/desliga a visualização dos centros de coesão
+     * Liga/desliga a visualização dos raios de repulsão (usado também na coesão)
      */
     toggleCohesionCenter() {
-      if (this.$refs.fishCohesionSimulation) {
-        this.$refs.fishCohesionSimulation.updateParameter('showCohesionCenter', this.showCohesionCenter);
-      }
+      // Re-use the global repulsion toggle to control cohesion's repulsion visualization
+      this.toggleRepulsionRadius();
     },
 
     /**
@@ -1175,7 +1168,7 @@ export default {
       this.cohesionPerceptionRadius = 60;
       this.cohesionRepulsionRadiusMultiplier = 0.5; // Reset do raio de repulsão
       this.showCohesionPerceptionRadius = false;
-      this.showCohesionCenter = false;
+      this.showRepulsionRadius = false;
       
       if (this.$refs.fishCohesionSimulation) {
         this.$refs.fishCohesionSimulation.updateParameter('reset', true);

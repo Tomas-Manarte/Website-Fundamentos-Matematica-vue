@@ -194,8 +194,7 @@ export default {
       currentFormula: '',
       variables: {
         p: true,
-        q: true,
-        r: false
+        q: true
       },
       truthTable: [],
       formulaAnalysis: '',
@@ -235,15 +234,17 @@ export default {
 
     evaluateFormula(formula, values) {
       if (!formula) return null;
-      
+
       try {
-        // Substitui símbolos lógicos por operadores JavaScript
+        // Normalize tokens: support ! & | > = xor nxor using placeholders
         let jsFormula = formula
           .replace(/¬|~/g, '!')
+          .replace(/\bxor\b/gi, '__XOR__')
+          .replace(/\bnxor\b/gi, '__NXOR__')
           .replace(/∧|&/g, '&&')
           .replace(/∨|\|/g, '||')
-          .replace(/→|>/g, '=>')
-          .replace(/↔|=/g, '===');
+          .replace(/→|>/g, '__IMPL__')
+          .replace(/↔|=/g, '__EQUIV__');
 
         // Substitui variáveis pelos valores
         Object.keys(values).forEach(variable => {
@@ -252,8 +253,12 @@ export default {
           }
         });
 
-        // Trata implicação manualmente
-        jsFormula = jsFormula.replace(/(\w+|true|false)\s*=>\s*(\w+|true|false)/g, '(!$1 || $2)');
+        // Converte implicação para forma lógica: (!p || q)
+        // Converte placeholders em expressões JS seguras (suporta parêntesis)
+        jsFormula = jsFormula.replace(/(\([^()]*\)|\w+)\s*__IMPL__\s*(\([^()]*\)|\w+)/g, '(!$1 || $2)');
+        jsFormula = jsFormula.replace(/(\w+)\s*__XOR__\s*(\w+)/gi, '($1 !== $2)');
+        jsFormula = jsFormula.replace(/(\w+)\s*__NXOR__\s*(\w+)/gi, '($1 === $2)');
+        jsFormula = jsFormula.replace(/(\w+)\s*__EQUIV__\s*(\w+)/g, '($1 === $2)');
 
         return eval(jsFormula);
       } catch (error) {

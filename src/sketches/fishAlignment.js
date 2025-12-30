@@ -25,9 +25,11 @@ export default function fishAlignment(p) {
       this.acceleration = p.createVector(0, 0);
       this.maxSpeed = maxSpeed;
       this.maxForce = 0.1;
+      this.size = 16;
+      this.radius = Math.max(8, 4); // approximate collision radius (half width)
       this.tailAngle = 0;
-      this.tailWiggleSpeed = 0.25;
-      this.tailWiggleAmplitude = p.radians(30);
+      this.tailWiggleSpeed = 0.15;
+      this.tailWiggleAmplitude = p.radians(12);
     }
     show() {
       p.push();
@@ -37,13 +39,13 @@ export default function fishAlignment(p) {
       p.fill(52, 152, 219);
       p.noStroke();
       p.ellipse(0, 0, 16, 8);
-      let wiggleSpeed = this.tailWiggleSpeed * (1 + this.velocity.mag() * 0.01);
+      let wiggleSpeed = this.tailWiggleSpeed * (1 + this.velocity.mag() * 0.005);
       this.tailAngle = p.sin(p.frameCount * wiggleSpeed) * this.tailWiggleAmplitude;
       p.push(); p.translate(-8, 0); p.rotate(this.tailAngle); p.beginShape(); p.vertex(0, 0); p.vertex(-6, -4); p.vertex(-6, 4); p.endShape(p.CLOSE); p.pop(); p.pop();
-      if (showPerceptionRadius) { p.push(); p.noFill(); p.stroke(100, 150, 255, 100); p.strokeWeight(1); p.circle(this.position.x, this.position.y, cohesionRadius); p.pop(); }
-      if (showSeparationRadius) { p.push(); p.noFill(); p.stroke(255, 100, 100, 100); p.strokeWeight(1); p.circle(this.position.x, this.position.y, separationRadius); p.pop(); }
-      if (showCohesionRadius) { p.push(); p.noFill(); p.stroke(100, 150, 255, 100); p.strokeWeight(1); p.circle(this.position.x, this.position.y, cohesionRadius); p.pop(); }
-      if (showAlignmentRadius) { p.push(); p.noFill(); p.stroke(255, 255, 100, 100); p.strokeWeight(1); p.circle(this.position.x, this.position.y, alignmentRadius); p.pop(); }
+      if (showPerceptionRadius) { p.push(); p.noFill(); p.stroke(100, 150, 255, 100); p.strokeWeight(1); p.circle(this.position.x, this.position.y, cohesionRadius * 2); p.pop(); }
+      if (showSeparationRadius) { p.push(); p.noFill(); p.stroke(255, 100, 100, 100); p.strokeWeight(1); p.circle(this.position.x, this.position.y, separationRadius * 2); p.pop(); }
+      if (showCohesionRadius) { p.push(); p.noFill(); p.stroke(100, 150, 255, 100); p.strokeWeight(1); p.circle(this.position.x, this.position.y, cohesionRadius * 2); p.pop(); }
+      if (showAlignmentRadius) { p.push(); p.noFill(); p.stroke(255, 255, 100, 100); p.strokeWeight(1); p.circle(this.position.x, this.position.y, alignmentRadius * 2); p.pop(); }
       if (showVelocityVectors) { p.push(); p.translate(this.position.x, this.position.y); p.stroke(255, 255, 0); p.strokeWeight(2); p.line(0, 0, this.velocity.x * 10, this.velocity.y * 10); p.pop(); }
     }
     update() {
@@ -57,7 +59,7 @@ export default function fishAlignment(p) {
       if (this.position.x > p.width) this.position.x = 0; else if (this.position.x < 0) this.position.x = p.width; if (this.position.y > p.height) this.position.y = 0; else if (this.position.y < 0) this.position.y = p.height;
     }
     separate() {
-      let steer = p.createVector(0, 0); let count = 0; for (let other of fishes) { let d = p5.Vector.dist(this.position, other.position); if (d > 0 && d < separationRadius) { let diff = p5.Vector.sub(this.position, other.position); diff.normalize(); diff.div(d); steer.add(diff); count++; } }
+      let steer = p.createVector(0, 0); let count = 0; for (let other of fishes) { let d = p5.Vector.dist(this.position, other.position); let effective = separationRadius + this.radius + (other.radius || 8); if (d > 0 && d < effective) { let diff = p5.Vector.sub(this.position, other.position); diff.normalize(); diff.div(d); steer.add(diff); count++; } }
       if (count > 0) { steer.div(count); steer.normalize(); steer.mult(this.maxSpeed); let steering = p5.Vector.sub(steer, this.velocity); steering.limit(this.maxForce); return steering; } return p.createVector(0, 0);
     }
     cohese() { let sum = p.createVector(0, 0); let count = 0; for (let other of fishes) { let d = p5.Vector.dist(this.position, other.position); if (d > 0 && d < cohesionRadius) { sum.add(other.position); count++; } } if (count > 0) { sum.div(count); return this.seek(sum); } return p.createVector(0, 0); }

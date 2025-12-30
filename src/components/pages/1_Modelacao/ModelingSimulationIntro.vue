@@ -12,7 +12,7 @@
           <div class="col-md-8">
             <p><strong>Craig Reynolds</strong> é um pioneiro na área de computação gráfica e inteligência artificial, conhecido pelo desenvolvimento do algoritmo de "boids" em 1987 enquanto trabalhava na empresa Symbolics. O seu trabalho demonstrou como comportamentos complexos podem emergir de regras simples.</p>
             <p>Com formação em ciências da computação, Reynolds dedicou a sua carreira à intersecção entre arte, ciência e tecnologia. Antes de desenvolver os "boids", trabalhou em sistemas de computação gráfica avançados e animação procedimental, áreas então emergentes na indústria tecnológica.</p>
-            <p>O algoritmo de "boids" não teve apenas impacto na animação por computador, sendo utilizado em produções cinematográficas de Hollywood, mas também influenciou campos como robótica distribuída, teoria de jogos e modelação de sistemas sociais. Em 2020 aposentou-se mas, Reynolds continua como investigador independente, desenvolvendo projetos sobre evolução de camuflagem e mantendo o website <strong>red3d.com</strong> como repositório das suas contribuições científicas.</p>
+            <p>O algoritmo de "boids" teve impacto significativo em visualização e animação por computador e influenciou áreas como robótica distribuída, teoria de jogos e modelação de sistemas sociais. Reynolds mantém o seu site <strong>red3d.com</strong> onde documenta contribuições e projectos relacionados.</p>
           </div>
           <div class="col-md-4 text-center">
             <div class="researcher-profile">
