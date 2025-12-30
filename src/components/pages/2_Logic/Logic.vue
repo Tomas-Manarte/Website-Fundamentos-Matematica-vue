@@ -188,7 +188,7 @@
 
       <academic-section title="Construtor de Tabelas de Verdade" :level="2">
         <info-box type="note" title="Como usar">
-          <p>Insira uma expressão lógica usando as variáveis p e q e os operadores (sintaxe para a calculadora):</p>
+          <p>Insira uma expressão lógica usando as variáveis p, q e r e os operadores (sintaxe para a calculadora):</p>
           <ul class="mb-2">
             <li><strong>!</strong> para negação</li>
             <li><strong>&</strong> para conjunção (E)</li>
@@ -198,7 +198,7 @@
             <li><strong>xor</strong> para disjunção exclusiva (XOR)</li>
             <li><strong>nxor</strong> para negação da disjunção exclusiva (XNOR / equivalência)</li>
           </ul>
-          <p class="small text-muted">Exemplo: (p & q) &gt; p    ou    p xor q</p>
+          <p class="small text-muted">Exemplo: (p & q) &gt; p    ou    p xor q    ou    (p & r) | (!q & r)</p>
         </info-box>
 
         <div class="row mb-4">
@@ -210,18 +210,25 @@
                 class="form-control" 
                 id="logicFormula"
                 v-model="currentFormula"
-                placeholder="Exemplo: (p & q) > p  ou  p xor q"
+                placeholder="Exemplo: (p & q) > p  ou  p xor q  ou  (p & r) | (!q & r)"
                 @input="updateTruthTable">
             </div>
           </div>
-          <div class="col-md-4">
+            <div class="col-md-4">
             <label class="form-label fw-bold">Variáveis:</label>
-            <div class="btn-group w-100" role="group">
-              <input type="checkbox" class="btn-check" id="var-p" v-model="variables.p" @change="updateTruthTable">
-              <label class="btn btn-outline-primary" for="var-p">p</label>
-              
-              <input type="checkbox" class="btn-check" id="var-q" v-model="variables.q" @change="updateTruthTable">
-              <label class="btn btn-outline-primary" for="var-q">q</label>
+            <div class="d-flex gap-2 flex-wrap">
+              <div class="form-check form-check-inline">
+                <input type="checkbox" class="form-check-input" id="var-p" v-model="variables.p" @change="updateTruthTable">
+                <label class="form-check-label" for="var-p">p</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input type="checkbox" class="form-check-input" id="var-q" v-model="variables.q" @change="updateTruthTable">
+                <label class="form-check-label" for="var-q">q</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input type="checkbox" class="form-check-input" id="var-r" v-model="variables.r" @change="updateTruthTable">
+                <label class="form-check-label" for="var-r">r</label>
+              </div>
             </div>
           </div>
         </div>
@@ -238,7 +245,7 @@
               <table class="table table-striped table-hover">
                 <thead class="table-primary">
                   <tr>
-                    <th v-for="variable in activeVariables" :key="variable">{{ variable }}</th>
+                    <th v-for="variable in activeVariables" :key="variable" class="text-center">{{ variable }}</th>
                     <th class="text-center bg-primary text-white">{{ currentFormula || 'Resultado' }}</th>
                   </tr>
                 </thead>
@@ -285,7 +292,8 @@ export default {
       currentFormula: '',
       variables: {
         p: true,
-        q: true
+        q: true,
+        r: false
       },
       truthTable: [],
       formulaAnalysis: ''
@@ -316,7 +324,8 @@ export default {
           row[variable] = Boolean(Math.floor(i / Math.pow(2, activeVars.length - 1 - index)) % 2);
         });
 
-        // Evaluate the formula
+        // Avaliar a fórmula para a linha atual (substituindo p/q/r pelos valores desta linha)
+        // Se ocorrer erro na avaliação, colocamos null para indicar resultado inválido
         try {
           row.result = this.evaluateFormula(this.currentFormula, row);
         } catch (error) {
@@ -331,6 +340,14 @@ export default {
 
     evaluateFormula(formula, values) {
       if (!formula) return null;
+
+      // Validação inicial: garantir que apenas variáveis selecionadas (p, q, r)
+      // são utilizadas na expressão. Procuramos identificadores de uma letra
+      // e rejeitamos se algum deles não estiver presente no objeto `values`.
+      const singleLetterVars = (formula.match(/\b[a-zA-Z]\b/g) || []).map(s => s.toLowerCase());
+      for (const v of singleLetterVars) {
+        if (!(v in values)) return null;
+      }
 
       // Normalize common logical tokens to JavaScript-friendly operators
       // Calculator symbols to support: ! & | > = xor nxor
@@ -349,20 +366,34 @@ export default {
         // equivalence placeholder
         .replace(/↔|=/g, '__EQUIV__');
 
-      // Replace variables with their boolean values (true/false)
+      // Substituir as variáveis selecionadas pelos seus valores booleanos (true/false)
+      // Ex.: 'p' passa a 'true' ou 'false' conforme a linha da tabela
       Object.keys(values).forEach(variable => {
         const regex = new RegExp(`\\b${variable}\\b`, 'g');
         jsFormula = jsFormula.replace(regex, values[variable]);
       });
 
-      // Now expand placeholders into safe JS subexpressions
-      // Handle implication where operands can be simple variables or parenthesized expressions
+      // Expandir marcadores temporários para expressões JS seguras
+      // Implicação: A > B é transformado em (!A || B)
+      // XOR/NXOR: já mapeados para !==/=== (comparação de desigualdade/igualdade)
       jsFormula = jsFormula.replace(/(\([^()]*\)|\w+)\s*__IMPL__\s*(\([^()]*\)|\w+)/g, '(!$1 || $2)');
       jsFormula = jsFormula.replace(/(\w+)\s*__XOR__\s*(\w+)/gi, '($1 !== $2)');
       jsFormula = jsFormula.replace(/(\w+)\s*__NXOR__\s*(\w+)/gi, '($1 === $2)');
       jsFormula = jsFormula.replace(/(\w+)\s*__EQUIV__\s*(\w+)/g, '($1 === $2)');
 
       try {
+        // Whitelist de segurança: após as substituições, só devem existir tokens lógicos.
+        // Removemos os tokens permitidos e, se sobrar qualquer carácter, a expressão
+        // é considerada insegura/inválida e rejeitada.
+        let safe = jsFormula;
+        safe = safe.replace(/\btrue\b/g, '');
+        safe = safe.replace(/\bfalse\b/g, '');
+        safe = safe.replace(/&&|\|\||===|!==/g, '');
+        safe = safe.replace(/[()\s!]/g, '');
+
+        if (safe.length > 0) return null; // há conteúdo não-permitido
+
+        // Avaliar expressão segura
         // eslint-disable-next-line no-eval
         return eval(jsFormula);
       } catch (error) {
