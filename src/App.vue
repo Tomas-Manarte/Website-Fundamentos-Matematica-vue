@@ -53,6 +53,7 @@ function handleNavigate(section) {
     'logic-simulation': '/logic-simulation',
     // 3. Relações, Partições e Recorrência
     relations: '/relations',
+    'ponto-fixo': '/ponto-fixo',
     'relations-simulation-intro': '/relations-simulation-intro',
     'relations-simulation': '/relations-simulation',
     // 4. Estruturas Algébricas e Morfismos

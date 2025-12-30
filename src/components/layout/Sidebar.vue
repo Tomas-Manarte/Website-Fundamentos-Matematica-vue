@@ -65,19 +65,13 @@
         <div class="nav-item">
           <a href="#" class="nav-link" :class="{ active: currentSection === 'relations' }" @click.prevent="navigate('relations')">
             <i class="bi bi-arrow-left-right"></i>
-            <span>Fundamentos de Relações</span>
+            <span>Introdução da relação</span>
           </a>
         </div>
         <div class="nav-item">
-          <a href="#" class="nav-link" :class="{ active: currentSection === 'relations-simulation-intro' }" @click.prevent="navigate('relations-simulation-intro')">
-            <i class="bi bi-lightbulb-fill"></i>
-            <span>Simulação: Introdução</span>
-          </a>
-        </div>
-        <div class="nav-item">
-          <a href="#" class="nav-link" :class="{ active: currentSection === 'relations-simulation' }" @click.prevent="navigate('relations-simulation')">
-            <i class="bi bi-diagram-2-fill"></i>
-            <span>Simulação</span>
+          <a href="#" class="nav-link" :class="{ active: currentSection === 'ponto-fixo' }" @click.prevent="navigate('ponto-fixo')">
+            <i class="bi bi-bullseye"></i>
+            <span>Ponto fixo</span>
           </a>
         </div>
       </div>
