@@ -1,7 +1,9 @@
 <template>
   <div class="page-content">
-    <academic-section title="Relações" icon="bi-diagram-3" :level="1">
-      <!-- Conteúdo da página de Relações -->
+    <academic-section title="Relações (moved)" icon="bi-diagram-3" :level="1">
+      <p>Esta página foi movida para <strong>/components/pages/3_Relations/Relations.vue</strong>.</p>
+      <p>Use o link abaixo para abrir a versão actualizada:</p>
+      <router-link to="/relations" class="btn btn-primary">Ir para Relações</router-link>
     </academic-section>
   </div>
 </template>
@@ -10,13 +12,11 @@
 import AcademicSection from '../../ui/AcademicSection.vue';
 
 export default {
-  name: 'Relations',
-  components: {
-    AcademicSection
-  }
+  name: 'RelationsMoved',
+  components: { AcademicSection }
 }
 </script>
 
 <style scoped>
-/* Adicione estilos específicos da página Relations aqui se necessário */
+.page-content p { margin-bottom: .5rem; }
 </style>

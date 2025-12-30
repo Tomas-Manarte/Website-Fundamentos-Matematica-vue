@@ -16,17 +16,21 @@
     border: 1px solid var(--bs-border-color);
     border-radius: 0.375rem;
     overflow: hidden;
-    background: rgb(173, 216, 230); /* Azul claro igual às simulações */
+    background: transparent; /* deixar o fundo transparente para não criar uma faixa */
     width: 100%;
-    min-height: 300px;
+    min-height: 0; /* permitir que wrappers controlem altura (mini-canvases) */
+    display: flex;
+    align-items: flex-start; /* garantir que o canvas fique no topo do contêiner */
+    justify-content: flex-start;
+    padding: 0;
 }
 
-/* Canvas responsivo */
+/* Canvas responsivo: não forçar largura 100% (evita estiramento),
+   permite que o canvas mantenha a sua razão de aspecto (quadrado) e seja centrado. */
 .p5-container canvas {
-    max-width: 100%;
-    height: auto;
-    display: block;
     width: 100% !important;
+    height: 100% !important;
+    display: block;
 }
 
 .p5-simulation-container {
@@ -60,9 +64,9 @@
     flex-direction: column;
 }
 
-.p5-container {
+.simulation-layout .p5-container {
     flex: 1;
-    min-height: 400px; /* Aumentado para melhor alinhamento */
+    min-height: 400px; /* Aumentado para melhor alinhamento do layout principal */
 }
 
 .simulation-controls-sidebar {
@@ -77,7 +81,7 @@
         align-items: stretch;
     }
     
-    .p5-container {
+    .simulation-layout .p5-container {
         height: 100%;
         min-height: 450px; /* Altura mínima para combinar com controlos */
     }
@@ -94,8 +98,8 @@
         flex-direction: column !important;
     }
     
-    /* Altura fixa para mobile conforme solicitado */
-    .p5-container {
+    /* Altura fixa para mobile para o layout principal */
+    .simulation-layout .p5-container {
         height: 250px !important;
         min-height: 250px;
         max-height: 250px;
