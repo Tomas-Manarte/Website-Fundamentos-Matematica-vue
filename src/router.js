@@ -10,8 +10,7 @@ import AlgebraSimulation from './components/pages/5_Cripto/AlgebraSimulation.vue
 import Logic from './components/pages/2_Logic/Logic.vue'
 import LogicSimulation from './components/pages/2_Logic/LogicMontyHall.vue'
 import RelationsIntro from './components/pages/3_Relations/RelationIntro.vue'
-import RelationsSimulationIntro from './components/pages/3_Relations/RelationsSimulationIntro.vue'
-import RelationsSimulation from './components/pages/3_Relations/RelationsSimulation.vue'
+// Relations simulation pages removed or moved; use RelationsIntro only
 import PontoFixo from './components/pages/3_Relations/PontoFixo.vue'
 import Modeling from './components/pages/1_Modelacao/Modeling.vue'
 import ModelingSimulation from './components/pages/1_Modelacao/ModelingSimulation.vue'
@@ -35,8 +34,7 @@ const routes = [
   { path: '/logic', name: 'logic', component: Logic },
   { path: '/logic-simulation', name: 'logic-simulation', component: LogicSimulation },
   { path: '/relations', name: 'relations', component: RelationsIntro },
-  { path: '/relations-simulation-intro', name: 'relations-simulation-intro', component: RelationsSimulationIntro },
-  { path: '/relations-simulation', name: 'relations-simulation', component: RelationsSimulation },
+  // relations simulation routes removed (use '/ponto-fixo' or other pages instead)
   { path: '/ponto-fixo', name: 'ponto-fixo', component: PontoFixo },
   { path: '/modeling', name: 'modeling', component: Modeling },
   { path: '/modeling-simulation-intro', name: 'modeling-simulation-intro', component: ModelingSimulationIntro },
