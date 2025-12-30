@@ -22,14 +22,33 @@ export default {
   },
   
   methods: {
-    loadSketch() {
+    async loadSketch() {
       // Limpar instancia anterior
       if (this.myp5) {
         this.myp5.remove()
         this.myp5 = null
       }
 
-      // Carregar sketch global
+      // Tenta importar módulo do diretório src/sketches (preferido)
+      try {
+        const modules = import.meta.glob('../../sketches/*.js')
+        const sketchName = this.sketchSrc
+        const paths = Object.keys(modules)
+        const match = paths.find(p => p.endsWith(`/${sketchName}.js`))
+        if (match) {
+          const mod = await modules[match]()
+          const sketch = mod.default || mod[sketchName]
+          if (sketch) {
+            this.myp5 = new p5(sketch, this.$refs.p5container)
+            this.$emit('sketch-created', this.myp5)
+            return
+          }
+        }
+      } catch (e) {
+        console.warn('dynamic import error', e)
+      }
+
+      // Fallback: carregar sketch registado globalmente em window
       if (this.sketchSrc && window[this.sketchSrc]) {
         this.myp5 = new p5(window[this.sketchSrc], this.$refs.p5container)
         this.$emit('sketch-created', this.myp5)

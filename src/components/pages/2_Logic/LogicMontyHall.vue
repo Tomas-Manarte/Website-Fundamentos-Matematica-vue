@@ -56,7 +56,7 @@
                 <div class="border rounded p-2" style="background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%); border-color: rgba(66, 133, 244, 0.3);">
                   <p5-component 
                     ref="separationSketch"
-                    sketch-src="fishSeparation">
+                    sketch-src="fishSeparation2">
                   </p5-component>
                 </div>
               </div>
@@ -162,7 +162,6 @@
                     <div class="mt-auto">
                       <div class="alert alert-info small">
                         <h6 class="alert-heading text-dark">Como funciona:</h6>
-                        <p class="mb-2">• <span class="text-primary">Percepção (azul)</span>: Raio onde detecta outros peixes</p>
                         <p class="mb-2">• <span class="text-danger">Repulsão (vermelho)</span>: Raio onde ativa separação</p>
                         <p class="mb-2">• Força inversamente proporcional à distância²</p>
                         <p class="mb-0">• Ajuste o raio de repulsão para diferentes comportamentos</p>
