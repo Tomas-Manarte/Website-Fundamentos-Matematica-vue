@@ -58,7 +58,6 @@ function handleNavigate(section) {
     'ponto-fixo': '/ponto-fixo',
     // 4. Estruturas Algébricas e Morfismos
     algebra: '/algebra',
-    'algebra-simulation-intro': '/algebra-simulation-intro',
     'algebra-simulation': '/algebra-simulation',
     // 5. Congruências e Aritmética Modular
     congruences: '/congruences-modular-arithmetic',

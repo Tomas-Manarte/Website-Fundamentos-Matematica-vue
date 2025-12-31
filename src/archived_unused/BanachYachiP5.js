@@ -13,7 +13,7 @@ let R = 170;                 // raio do disco
 let center;                  // centro inicial
 let leftC, rightC;           // centros dos discos de destino
 let pts = [];                // pontos/“átomos”
-let step = 0;                // 0: disco; 1: 5 subconjuntos; 2/3/4: rearrumações
+let step = 0;                // 0: disco; 1: 5 subconjuntos; 2/3/4: rearranjos
 let showHelp = false;
 
 const PIECES = 5;            // “cinco pedaços” (metáfora)

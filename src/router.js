@@ -10,7 +10,6 @@ import HomePage from './components/pages/HomePage.vue'
 import AboutPage from './components/pages/AboutPage.vue'
 import References from './components/pages/References.vue'
 import Algebra from './components/pages/4_AlgebraicStructures/Algebra.vue'
-import AlgebraSimulationIntro from './components/pages/4_AlgebraicStructures/AlgebraSimulationIntro.vue'
 import AlgebraSimulation from './components/pages/4_AlgebraicStructures/AlgebraSimulation.vue'
 import Logic from './components/pages/2_Logic/Logic.vue'
 import LogicSimulation from './components/pages/2_Logic/LogicMontyHall.vue'
@@ -33,7 +32,6 @@ const routes = [
   { path: '/about', name: 'about', component: AboutPage },
   { path: '/references', name: 'references', component: References },
   { path: '/algebra', name: 'algebra', component: Algebra },
-  { path: '/algebra-simulation-intro', name: 'algebra-simulation-intro', component: AlgebraSimulationIntro },
   { path: '/algebra-simulation', name: 'algebra-simulation', component: AlgebraSimulation },
   { path: '/logic', name: 'logic', component: Logic },
   { path: '/logic-simulation', name: 'logic-simulation', component: LogicSimulation },

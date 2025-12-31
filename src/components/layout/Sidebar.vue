@@ -85,12 +85,7 @@
             <span>Fundamentos de Álgebra</span>
           </router-link>
         </div>
-        <div class="nav-item">
-          <router-link :to="{ name: 'algebra-simulation-intro' }" class="nav-link" :class="{ active: currentSection === 'algebra-simulation-intro' }" @click="navigate('algebra-simulation-intro')">
-            <i class="bi bi-lightbulb-fill"></i>
-            <span>Simulação: Introdução</span>
-          </router-link>
-        </div>
+        <!-- removed: Algebra simulation intro link (not used) -->
         <div class="nav-item">
           <router-link :to="{ name: 'algebra-simulation' }" class="nav-link" :class="{ active: currentSection === 'algebra-simulation' }" @click="navigate('algebra-simulation')">
             <i class="bi bi-graph-up-arrow"></i>

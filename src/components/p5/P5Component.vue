@@ -32,12 +32,19 @@ export default {
       // Tenta importar módulo do diretório src/sketches (preferido)
       try {
         const modules = import.meta.glob('../../sketches/*.js')
-        const sketchName = this.sketchSrc
+        const sketchName = this.sketchSrc || ''
+        const normalize = s => String(s).replace(/[^a-z0-9]/gi, '').toLowerCase()
+        const target = normalize(sketchName)
         const paths = Object.keys(modules)
-        const match = paths.find(p => p.endsWith(`/${sketchName}.js`))
+        // Try to find an exact match first, then a normalized match
+        let match = paths.find(p => p.endsWith(`/${sketchName}.js`))
+        if (!match) {
+          match = paths.find(p => normalize(p.split('/').pop().replace(/\.js$/, '')) === target)
+        }
         if (match) {
           const mod = await modules[match]()
-          const sketch = mod.default || mod[sketchName]
+          const baseName = match.split('/').pop().replace(/\.js$/, '')
+          const sketch = mod.default || mod[sketchName] || mod[baseName]
           if (sketch) {
             this.myp5 = new p5(sketch, this.$refs.p5container)
             this.$emit('sketch-created', this.myp5)
