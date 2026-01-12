@@ -42,7 +42,6 @@ const routes = [
   { path: '/modeling-simulation-intro', name: 'modeling-simulation-intro', component: ModelingSimulationIntro },
   { path: '/modeling-simulation', name: 'modeling-simulation', component: ModelingSimulation },
   { path: '/congruences-modular-arithmetic', name: 'congruences', component: CongruencesModularArithmetic },
-  { path: '/congruences-simulation-intro', name: 'congruences-simulation-intro', component: CongruencesSimulation },
   { path: '/congruences-simulation', name: 'congruences-simulation', component: CongruencesSimulation },
   { path: '/divisibility-euclid-primes', name: 'divisibility', component: DivisibilityEuclidPrimes },
   { path: '/divisibility-simulation-intro', name: 'divisibility-simulation-intro', component: DivisibilitySimulationIntro },

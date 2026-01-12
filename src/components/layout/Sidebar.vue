@@ -99,20 +99,14 @@
         <div class="nav-section-title">5. Aritmética Modular</div>
         <div class="nav-item">
           <router-link :to="{ name: 'congruences' }" class="nav-link" :class="{ active: currentSection === 'congruences' }" @click="navigate('congruences')">
-            <i class="bi bi-clock-fill"></i>
+            <i class="bi bi-clock-history"></i>
             <span>Fundamentos de Congruências</span>
           </router-link>
         </div>
         <div class="nav-item">
-          <router-link :to="{ name: 'congruences-simulation-intro' }" class="nav-link" :class="{ active: currentSection === 'congruences-simulation-intro' }" @click="navigate('congruences-simulation-intro')">
-            <i class="bi bi-lightbulb-fill"></i>
-            <span>Simulação: Introdução</span>
-          </router-link>
-        </div>
-        <div class="nav-item">
           <router-link :to="{ name: 'congruences-simulation' }" class="nav-link" :class="{ active: currentSection === 'congruences-simulation' }" @click="navigate('congruences-simulation')">
-            <i class="bi bi-calculator-fill"></i>
-            <span>Simulação</span>
+            <i class="bi bi-shield-lock"></i>
+            <span>Criptografia: Enigma</span>
           </router-link>
         </div>
       </div>

@@ -61,7 +61,6 @@ function handleNavigate(section) {
     'algebra-simulation': '/algebra-simulation',
     // 5. Congruências e Aritmética Modular
     congruences: '/congruences-modular-arithmetic',
-    'congruences-simulation-intro': '/congruences-simulation-intro',
     'congruences-simulation': '/congruences-simulation',
     // 6. Divisibilidade, Euclides e Primos
     divisibility: '/divisibility-euclid-primes',
