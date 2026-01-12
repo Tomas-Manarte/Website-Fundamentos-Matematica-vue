@@ -1,6 +1,6 @@
 <template>
   <div class="page-content">
-    <academic-section title="Estruturas Algébricas" icon="bi-diagram-3" :level="1">
+    <academic-section title="Estruturas Algébricas" icon="bi-collection-fill" :level="1">
 
       <academic-section title="O que é uma estrutura algébrica" :level="2">
         <p>Uma <strong>estrutura algébrica</strong> é, de forma simples, um par (<em>S</em>, ∘) onde <em>S</em> é um conjunto e ∘ é uma operação binária sobre <em>S</em>.</p>

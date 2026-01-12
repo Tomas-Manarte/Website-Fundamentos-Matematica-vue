@@ -4,7 +4,7 @@
     <AcademicSection
       title="Modelação Matemática de Cardumes"
       subtitle="Teoria e implementação computacional"
-      icon="bi-diagram-3"
+      icon="bi-diagram-3-fill"
       :level="1"
     >
       <!-- Fundamentos da Modelação Matemática -->

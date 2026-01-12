@@ -3,7 +3,7 @@
     <academic-section 
       title="Lógica Proposicional: Fundamentos e Aplicações"
       subtitle="Implementação prática de operadores lógicos e tabelas de verdade"
-      icon="bi-cpu"
+      icon="bi-puzzle"
       :level="1">
       <academic-section 
         title="George Boole e a Álgebra Booleana"

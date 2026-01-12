@@ -3,7 +3,7 @@
     <AcademicSection
       title="Relações, Partições e Recorrência"
       subtitle="Como a Matemática organiza ligações, grupos e processos iterativos"
-      icon="bi-diagram-3"
+      icon="bi-arrow-left-right"
       :level="1"
     >
       <AcademicSection title="Relações: ligar elementos de forma rigorosa" :level="2" :numbered="true">
