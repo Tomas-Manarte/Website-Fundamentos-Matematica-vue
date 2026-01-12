@@ -11,18 +11,15 @@
           <i class="bi bi-list"></i>
         </button>
 
-        <RouterLink class="navbar-brand d-flex align-items-center" to="/">
-          <img
-            src="https://www.iscte-iul.pt/assets/files/2023/02/23/1677154459-89427c78-9aa4-4189-ba95-e7c8f7bb916b.svg"
-            alt="ISCTE-IUL" class="iscte-logo"
-          />
-          <span class="ms-2">Fundamentos de Matemática Aplicada</span>
+        <RouterLink class="navbar-brand d-flex align-items-center" :to="{ name: 'home' }" aria-label="Página inicial - Fundamentos de Matemática">
+          <span class="brand-text">Fundamentos de Matemática</span>
         </RouterLink>
       </div>
 
-      <div class="small text-white">
-        <i class="bi bi-mortarboard me-1"></i>
-        ISCTE - Instituto Universitário de Lisboa
+      <div class="d-flex align-items-center">
+        <a href="https://www.iscte-iul.pt" target="_blank" rel="noopener" title="ISCTE-IUL" class="d-flex align-items-center">
+          <img src="https://www.iscte-iul.pt/assets/files/2023/02/23/1677154459-89427c78-9aa4-4189-ba95-e7c8f7bb916b.svg" alt="ISCTE-IUL" style="height:34px;" />
+        </a>
       </div>
     </div>
   </nav>
