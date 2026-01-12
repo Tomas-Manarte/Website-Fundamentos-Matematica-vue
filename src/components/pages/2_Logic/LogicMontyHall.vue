@@ -175,7 +175,7 @@
           <p>Experimente a simulação interactiva abaixo: escolha uma porta clicando nela; o apresentador abrirá portas vazias e terá a opção de trocar.</p>
 
           <div class="d-flex flex-column flex-xl-row gap-3">
-            <div class="flex-grow-1 border rounded p-2" style="background: linear-gradient(135deg, #ffffff 0%, #fffdf6 100%); flex: 1 1 72%; min-height: 520px; height: 60vh; max-height: 80vh;">
+            <div class="flex-grow-1 border rounded p-2" style="background: linear-gradient(135deg, #ffffff 0%, #fffdf6 100%); flex: 1 1 72%; min-height: 620px; height: auto; max-height: none;">
               <div class="simulation-wrapper" style="width:100%; height:100%;">
                 <p5-component ref="montySketch" sketch-src="MonthyHalldoors"></p5-component>
                 <div class="simulation-help"><small class="text-muted">Clique numa porta para selecionar; o apresentador abrirá portas vazias e poderá optar por trocar a sua escolha.</small></div>
@@ -450,7 +450,8 @@
         .simulation-wrapper {
           position: relative;
           width: 100%;
-          height: 100%;
+          height: auto;
+          min-height: 620px;
         }
 
         .simulation-help {

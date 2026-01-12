@@ -1,4 +1,5 @@
 export default function(p) {
+  console.info('monty: module loaded')
   class Door {
     constructor(num, prize, x, y, w = 80, h = 120){
       this.number = num
@@ -173,10 +174,32 @@ export default function(p) {
   }
 
   p.setup = function(){
-    const container = p._userNode || null
-    const w = container && container.clientWidth ? container.clientWidth : Math.min(p.windowWidth, 900)
-    const h = container && container.clientHeight ? container.clientHeight : Math.min(Math.floor(p.windowHeight * 0.6), 700)
-    p.createCanvas(w, h)
+    // Use a fixed internal canvas size for predictable layout, then scale it to fit container
+    const FIXED_W = 720
+    const FIXED_H = 520
+    p.createCanvas(FIXED_W, FIXED_H)
+
+    // scale canvas visually to container width
+    if (p.canvas && p.canvas.style) {
+      p.canvas.style.width = '100%'
+      p.canvas.style.height = 'auto'
+      p.canvas.style.display = 'block'
+      p.canvas.style.maxWidth = FIXED_W + 'px'
+    }
+
+    // set the parent container height to the displayed canvas height to avoid clipping
+    try {
+      const container = p._userNode || document.querySelector('.p5-container') || null
+      requestAnimationFrame(() => {
+        if (p.canvas && p.canvas.getBoundingClientRect && container && container.style) {
+          const rect = p.canvas.getBoundingClientRect()
+          container.style.height = Math.ceil(rect.height) + 8 + 'px'
+          container.style.minHeight = Math.ceil(rect.height) + 8 + 'px'
+        }
+      })
+    } catch (e) {}
+
+    console.info('monty: setup fixed', FIXED_W, FIXED_H)
     start()
   }
 
@@ -279,10 +302,23 @@ export default function(p) {
   }
 
   p.windowResized = function(){
-    const container = p._userNode || null
+    const container = p._userNode || document.querySelector('.p5-container') || null
     const w = container && container.clientWidth ? container.clientWidth : p.windowWidth
     const h = container && container.clientHeight ? container.clientHeight : Math.floor(p.windowHeight * 0.6)
     p.resizeCanvas(w, h)
+    // keep canvas responsive visually
+    if (p.canvas && p.canvas.style) {
+      p.canvas.style.width = '100%'
+      p.canvas.style.height = 'auto'
+    }
+    // adjust parent height
+    try { requestAnimationFrame(() => {
+      if (p.canvas && p.canvas.getBoundingClientRect && container && container.style) {
+        const rect = p.canvas.getBoundingClientRect()
+        container.style.height = Math.ceil(rect.height) + 'px'
+        container.style.minHeight = Math.ceil(rect.height) + 'px'
+      }
+    }) } catch (e) {}
     start()
   }
 }
