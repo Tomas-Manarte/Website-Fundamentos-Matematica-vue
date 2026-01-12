@@ -22,7 +22,7 @@ import ModelingSimulationIntro from './components/pages/1_Modelacao/ModelingSimu
 import DivisibilityEuclidPrimes from './components/pages/6_Euclides/DivisibilityEuclidPrimes.vue'
 import CongruencesModularArithmetic from './components/pages/5_Congruences/CongruencesModularArithmetic.vue'
 import CongruencesSimulation from './components/pages/5_Congruences/CongruencesSimulation.vue'
-import DivisibilitySimulationIntro from './components/pages/6_Euclides/DivisibilitySimulationIntro.vue'
+import DivisibilitySimulationIntro from './components/pages/6_Euclides/DivisibilitySimulation.vue'
 import DivisibilitySimulation from './components/pages/6_Euclides/DivisibilitySimulation.vue'
 
 
@@ -44,7 +44,6 @@ const routes = [
   { path: '/congruences-modular-arithmetic', name: 'congruences', component: CongruencesModularArithmetic },
   { path: '/congruences-simulation', name: 'congruences-simulation', component: CongruencesSimulation },
   { path: '/divisibility-euclid-primes', name: 'divisibility', component: DivisibilityEuclidPrimes },
-  { path: '/divisibility-simulation-intro', name: 'divisibility-simulation-intro', component: DivisibilitySimulationIntro },
   { path: '/divisibility-simulation', name: 'divisibility-simulation', component: DivisibilitySimulation }
 ]
 

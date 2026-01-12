@@ -28,9 +28,10 @@
 /* Canvas responsivo: não forçar largura 100% (evita estiramento),
    permite que o canvas mantenha a sua razão de aspecto (quadrado) e seja centrado. */
 .p5-container canvas {
-    width: 100% !important;
-    height: 100% !important;
+    max-width: 100%;
+    height: auto; /* preserve aspect ratio and avoid vertical stretching */
     display: block;
+    margin: 0 auto;
 }
 
 .p5-simulation-container {

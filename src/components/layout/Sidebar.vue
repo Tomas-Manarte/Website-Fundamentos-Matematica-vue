@@ -116,20 +116,14 @@
         <div class="nav-section-title">6. Divisibilidade e Primos</div>
         <div class="nav-item">
           <router-link :to="{ name: 'divisibility' }" class="nav-link" :class="{ active: currentSection === 'divisibility' }" @click="navigate('divisibility')">
-            <i class="bi bi-123"></i>
+            <i class="bi bi-hash"></i>
             <span>Fundamentos de Divisibilidade</span>
           </router-link>
         </div>
         <div class="nav-item">
-          <router-link :to="{ name: 'divisibility-simulation-intro' }" class="nav-link" :class="{ active: currentSection === 'divisibility-simulation-intro' }" @click="navigate('divisibility-simulation-intro')">
-            <i class="bi bi-lightbulb-fill"></i>
-            <span>Simulação: Introdução</span>
-          </router-link>
-        </div>
-        <div class="nav-item">
           <router-link :to="{ name: 'divisibility-simulation' }" class="nav-link" :class="{ active: currentSection === 'divisibility-simulation' }" @click="navigate('divisibility-simulation')">
-            <i class="bi bi-calculator-fill"></i>
-            <span>Simulação</span>
+            <i class="bi bi-diagram-2"></i>
+            <span>Simulação: Euclides</span>
           </router-link>
         </div>
       </div>

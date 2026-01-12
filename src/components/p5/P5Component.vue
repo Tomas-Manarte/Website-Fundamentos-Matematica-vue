@@ -42,11 +42,12 @@ export default {
           match = paths.find(p => normalize(p.split('/').pop().replace(/\.js$/, '')) === target)
         }
         if (match) {
-          const mod = await modules[match]()
+            const mod = await modules[match]()
           const baseName = match.split('/').pop().replace(/\.js$/, '')
           const sketch = mod.default || mod[sketchName] || mod[baseName]
           if (sketch) {
-            this.myp5 = new p5(sketch, this.$refs.p5container)
+              console.info('P5Component: loading sketch', sketchName, 'from', match)
+              this.myp5 = new p5(sketch, this.$refs.p5container)
             this.$emit('sketch-created', this.myp5)
             return
           }

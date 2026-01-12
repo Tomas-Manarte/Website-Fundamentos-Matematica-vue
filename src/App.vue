@@ -64,7 +64,6 @@ function handleNavigate(section) {
     'congruences-simulation': '/congruences-simulation',
     // 6. Divisibilidade, Euclides e Primos
     divisibility: '/divisibility-euclid-primes',
-    'divisibility-simulation-intro': '/divisibility-simulation-intro',
     'divisibility-simulation': '/divisibility-simulation',
     // Recursos
     references: '/references'
