@@ -163,13 +163,6 @@
         </div>
       </academic-section>
 
-      <academic-section title="Referências académicas" :level="2">
-        <ul>
-          <li>Wagon, The Banach–Tarski Paradox</li>
-          <li>Gallian, Contemporary Abstract Algebra</li>
-          <li>Tao, An Introduction to Measure Theory</li>
-        </ul>
-      </academic-section>
 
     </academic-section>
   </div>

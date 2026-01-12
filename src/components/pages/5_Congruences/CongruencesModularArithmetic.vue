@@ -120,14 +120,6 @@
         </div>
       </AcademicSection>
 
-      <AcademicSection title="Referências" :level="2">
-        <ul>
-          <li>Burton, <em>Elementary Number Theory</em></li>
-          <li>Singh, <em>The Code Book</em></li>
-          <li>Kahn, <em>The Codebreakers</em></li>
-        </ul>
-      </AcademicSection>
-
     </AcademicSection>
   </div>
 </template>

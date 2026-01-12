@@ -87,12 +87,6 @@
         </info-box>
       </academic-section>
 
-      <academic-section title="Referências" :level="2">
-        <ul>
-          <li>Burton, <em>Elementary Number Theory</em></li>
-          <li>Rosen, <em>Discrete Mathematics and Its Applications</em></li>
-        </ul>
-      </academic-section>
 
     </academic-section>
   </div>

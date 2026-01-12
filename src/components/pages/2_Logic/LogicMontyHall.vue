@@ -238,53 +238,7 @@
         </info-box>
       </academic-section>
 
-      <academic-section title="Referências" :level="2" :numbered="true">
-        <reference
-          authors="vos Savant, M."
-          :year="1990"
-          title="Ask Marilyn"
-          journal="Parade Magazine"
-          pages="16"
-          type="article"
-          style="apa"
-        />
-        <reference
-          authors="Selvin, S."
-          :year="1975"
-          title="A problem in probability (letter to the editor)"
-          journal="The American Statistician"
-          :volume="29"
-          :issue="1"
-          pages="67"
-          type="article"
-          url="https://doi.org/10.2307/2683689"
-          style="apa"
-        />
-        <reference
-          authors="Gill, R. D."
-          :year="2011"
-          title="The Monty Hall Problem is not a probability puzzle"
-          journal="Statistica Neerlandica"
-          :volume="65"
-          :issue="1"
-          pages="58-71"
-          type="article"
-          url="https://doi.org/10.1111/j.1467-9574.2010.00474.x"
-          style="apa"
-        />
-        <reference
-          authors="Granberg, D., & Brown, T. A."
-          :year="1995"
-          title="The Monty Hall dilemma"
-          journal="Personality and Social Psychology Bulletin"
-          :volume="21"
-          :issue="7"
-          pages="711-723"
-          type="article"
-          url="https://doi.org/10.1177/0146167295217006"
-          style="apa"
-        />
-      </academic-section>
+      <!-- References centralized on the References page; removed inline references -->
 
     </academic-section>
   </div>
@@ -293,7 +247,7 @@
         <script>
         import AcademicSection from '../../ui/AcademicSection.vue';
         import InfoBox from '../../ui/InfoBox.vue';
-        import Reference from '../../ui/Reference.vue';
+        // Reference component removed (centralized bibliography)
         import FormulaBox from '../../math/FormulaBox.vue';
         import P5Component from '../../p5/P5Component.vue';
 
@@ -302,7 +256,6 @@
           components: {
             AcademicSection,
             InfoBox,
-            Reference,
             FormulaBox,
             P5Component
           },

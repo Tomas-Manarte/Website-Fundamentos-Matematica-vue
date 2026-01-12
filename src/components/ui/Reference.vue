@@ -1,5 +1,5 @@
 <template>
-  <div class="reference-item">
+  <div v-if="show" class="reference-item">
     <div class="reference-content" v-html="citationText"></div>
     <div class="reference-actions">
       <button class="btn btn-sm btn-outline-secondary" @click="copyReference" title="Copiar referência">
@@ -73,6 +73,11 @@ export default {
       type: String,
       default: 'apa',
       validator: value => ['apa', 'mla', 'chicago', 'vancouver'].includes(value)
+    }
+    ,
+    show: {
+      type: Boolean,
+      default: false
     }
   },
   computed: {

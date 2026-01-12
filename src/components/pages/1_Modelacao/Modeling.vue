@@ -264,78 +264,7 @@
         </div>
       </InfoBox>
 
-      <!-- Referências -->
-      <AcademicSection title="Referências" :level="2" :numbered="true">
-        <Reference
-          authors="Blum, W., & Niss, M."
-          :year="1991"
-          title="Applied mathematical problem solving, modelling, applications, and links to other subjects"
-          journal="Educational Studies in Mathematics"
-          :volume="22"
-          :issue="1"
-          pages="37-68"
-          type="article"
-          url="https://doi.org/10.1007/BF00302716"
-          style="apa"
-        />
-        <Reference
-          authors="Blum, W., Galbraith, P. L., Henn, H. W., & Niss, M."
-          :year="2007"
-          title="Modelling and Applications in Mathematics Education: The 14th ICMI Study"
-          publisher="Springer"
-          location="New York"
-          type="book"
-          url="https://doi.org/10.1007/978-0-387-29822-1"
-          style="apa"
-        />
-
-        <Reference
-          authors="Kaiser, G., & Sriraman, B."
-          :year="2006"
-          title="A global survey of international perspectives on modelling in mathematics education"
-          journal="ZDM Mathematics Education"
-          :volume="38"
-          :issue="3"
-          pages="302-310"
-          type="article"
-          url="https://doi.org/10.1007/BF02652813"
-          style="apa"
-        />
-        <Reference
-          authors="Wilensky, U., & Rand, W."
-          :year="2015"
-          title="An Introduction to Agent-Based Modeling: Modeling Natural, Social, and Engineered Complex Systems with NetLogo"
-          publisher="MIT Press"
-          location="Cambridge, MA"
-          type="book"
-          url="https://mitpress.mit.edu/9780262731898/"
-          style="apa"
-        />
-        <Reference
-          authors="Reynolds, C. W."
-          :year="1987"
-          title="Flocks, Herds, and Schools: A Distributed Behavioral Model"
-          journal="ACM SIGGRAPH Computer Graphics"
-          :volume="21"
-          :issue="4"
-          pages="25-34"
-          type="article"
-          url="https://dl.acm.org/doi/10.1145/37402.37406"
-          style="apa"
-        />
-        <Reference
-          authors="Couzin, I. D., Krause, J., James, R., Ruxton, G. D., & Franks, N. R."
-          :year="2002"
-          title="Collective memory and spatial sorting in animal groups"
-          journal="Journal of Theoretical Biology"
-          :volume="218"
-          :issue="1"
-          pages="1-11"
-          type="article"
-          url="https://doi.org/10.1006/jtbi.2002.3065"
-          style="apa"
-        />
-      </AcademicSection>
+      <!-- References centralized on the References page; removed inline references -->
 
       <div class="d-flex justify-content-end mt-4">
         <button class="btn btn-iscte" @click="goToSimulation">
@@ -350,7 +279,7 @@
 import { useRouter } from 'vue-router'
 import AcademicSection from '../../ui/AcademicSection.vue'
 import InfoBox from '../../ui/InfoBox.vue'
-import Reference from '../../ui/Reference.vue'
+  // Reference component removed (centralized bibliography)
 
 const router = useRouter()
 const goToSimulation = () => router.push('/modeling-simulation')
