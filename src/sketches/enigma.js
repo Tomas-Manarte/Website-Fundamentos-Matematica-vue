@@ -179,7 +179,7 @@ const CABLE_COLORS = [
     try {
       const parent = p._userNode || (p.canvas && p.canvas.parentElement);
       if (!parent) return;
-      // Make canvas fill the p5 container and ensure a larger minimum height
+      
       const w = Math.max(900, Math.round(parent.clientWidth || 900));
       const h = Math.max(820, Math.round(parent.clientHeight || Math.round(w * 0.6)));
       p.resizeCanvas(w, h);
