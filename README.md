@@ -11,7 +11,7 @@ Autores
 Resumo
 ------
 
-Este repositório contém um site em Vue 3 + Vite com material didático e simulações interativas implementadas em `p5.js` (os sketches estão em `src/sketches`). A simulação da Máquina Enigma é um exemplo didático usado na secção sobre congruências e aritmética modular.
+Este repositório contém um site em Vue 3 + Vite com material didático e simulações interativas implementadas em `p5.js` (os sketches estão em `src/sketches`). 
 
 Principais tecnologias
 ----------------------
@@ -39,7 +39,7 @@ npm ci
 npm run dev
 ```
 
-Abra `http://localhost:5173` no navegador. Navegue para "Criptografia: Enigma" em "Congruências" para ver a simulação.
+Abra `http://localhost:5173` no navegador. 
 
 Build para produção
 --------------------
@@ -82,12 +82,7 @@ Sugestões para o professor
 - Usar `npm ci` para instalar versões exactas das dependências (assume `package-lock.json` existente).
 - Se o servidor de desenvolvimento falhar, pedir o log do terminal (stack trace) e ficheiro referenciado — muitas vezes ajuda a localizar um erro de sintaxe ou variáveis duplicadas.
 
-Autores
----------
 
-Tomás Manarte — tomas.manarte@exemplo.invalid
-
-Guilherme Catoja — guilherme.catoja@exemplo.invalid
 
 Licença
 -------
