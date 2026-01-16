@@ -107,8 +107,8 @@ export default {
 .sim-area {
   min-height: 760px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start; /* keep content aligned to top */
+  justify-content: flex-start; /* left-align the p5 container without scaling */
 }
 .math-highlight {
   color: var(--bs-primary);
