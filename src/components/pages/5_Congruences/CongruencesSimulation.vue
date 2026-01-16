@@ -105,7 +105,7 @@ export default {
 
 <style scoped>
 .sim-area {
-  min-height: 420px;
+  min-height: 760px;
   display: flex;
   align-items: center;
   justify-content: center;
