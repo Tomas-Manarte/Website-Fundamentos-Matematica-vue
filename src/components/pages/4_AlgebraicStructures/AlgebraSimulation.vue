@@ -110,7 +110,7 @@
 
         <info-box type="info" title="Como usar a simulação">
           <ul class="mb-0">
-            <li><strong>Controlo:</strong> clique na simulação ou prima <strong>ESPAÇO</strong> para avançar etapas; use <strong>H</strong> para ajuda.</li>
+            <li><strong>Controlo:</strong> <strong>CLIQUE</strong> na simulação ou prima <strong>ESPAÇO</strong> para avançar etapas.</li>
             <li><strong>Observa:</strong> como as partes são selecionadas, como as permutações movem essas partes e o efeito do reagrupamento.</li>
             <li class="text-muted"><strong>Limitação:</strong> usa pontos discretos como aproximação; não constrói os conjuntos do teorema.</li>
           </ul>

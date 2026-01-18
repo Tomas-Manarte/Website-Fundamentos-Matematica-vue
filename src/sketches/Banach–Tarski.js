@@ -9,7 +9,6 @@ export default function(p) {
   let leftC, rightC;           // centros dos discos de destino
   const pts = [];              // pontos/“átomos”
   let step = 0;                // 0: disco; 1: 5 subconjuntos; 2/3/4: rearranjos
-  let showHelp = false;
 
   const PIECES = 5;            // “cinco pedaços” (metáfora)
   const COLORS = [
@@ -134,8 +133,6 @@ export default function(p) {
       case 3: drawStep3(); break;
       case 4: drawStep4(); break;
     }
-
-    if (showHelp) drawHelp();
   };
 
   function drawFrame() {
@@ -163,16 +160,6 @@ export default function(p) {
       p.text(line, x + pad, yy);
       yy += 16;
     }
-  }
-
-  function drawHelp() {
-    const lines = [
-      'ESPAÇO — avançar para a etapa seguinte (ou clique na simulação)',
-      'H — mostrar/ocultar esta janela de ajuda',
-      'Esta é uma ilustração. Usa muitos pontos e permutações para dar intuição.',
-      'Mostra como um disco pode ser partido e as partes permutadas para reagrupamento.'
-    ];
-    drawCaption('Ajuda', lines);
   }
 
   function drawStep0() {
@@ -234,8 +221,7 @@ export default function(p) {
       'Etapa 3 — Comparação: reconstrução de um disco',
       [
         'Permutamos os pontos para voltar a formar um único disco.',
-        'Isto mostra que cada parte está muito espalhada e pode contribuir para reconstruir a forma.',
-        'Clique/ESPAÇO para avançar e ver a nota sobre limites desta ilustração.'
+        'Isto mostra que cada parte está muito espalhada e pode contribuir para reconstruir a forma.'
       ]
     );
   }
@@ -249,7 +235,7 @@ export default function(p) {
     drawCaption(
       'Etapa 4 — Limitações desta ilustração',
       [
-        'Isto não duplica massa ou área — são apenas pontos visuais permutados.',
+        'Isto não duplica massa ou área, são apenas pontos visuais permutados.',
         'A prova matemática envolve conjuntos não-mensuráveis e o Axioma da Escolha.',
         'Computadores não conseguem construir esses conjuntos explicitamente; isto é apenas intuição.'
       ]
@@ -259,8 +245,6 @@ export default function(p) {
   p.keyPressed = function() {
     if (p.key === ' ') {
       step = (step + 1) % 5;
-    } else if (p.key === 'h' || p.key === 'H') {
-      showHelp = !showHelp;
     }
   };
 
