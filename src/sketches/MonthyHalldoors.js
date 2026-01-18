@@ -204,7 +204,7 @@ export default function(p) {
   }
 
   p.draw = function(){
-    p.background(240)
+    p.background(255)
     for (let door of doors) door.draw()
 
     p.textSize(24)
@@ -224,10 +224,6 @@ export default function(p) {
     p.text(`Vitórias (agg): ${win_count}`, 12, p.height - 110)
     p.text(`Derrotas (agg): ${loss_count}`, 12, p.height - 92)
     p.text(`Percentagem (agg): ${ratio}%`, 12, p.height - 74)
-
-    // detailed strategy stats (troca vs não troca)
-    p.text(`Troca      - jogos: ${switch_count} | vitórias: ${switch_wins} | derrotas: ${switch_losses}`, 12, p.height - 52)
-    p.text(`Não troca  - jogos: ${stay_count} | vitórias: ${stay_wins} | derrotas: ${stay_losses}`, 12, p.height - 34)
   }
 
   p.mousePressed = function(){

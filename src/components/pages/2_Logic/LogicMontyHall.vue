@@ -197,11 +197,11 @@
                   <div class="mb-3">
                     <label class="form-label small">Iterações automáticas: <strong>{{ montyIterations }}</strong></label>
                     <input type="number" class="form-control form-control-sm" min="0" max="10000" v-model.number="montyIterations" @change="updateMontyIterations">
-                    <div class="form-text small">0 = sem iteração automática</div>
+                    <div class="form-text small">Iterações com troca de porta</div>
                   </div>
 
                   <div class="mb-3 d-grid">
-                    <button class="btn btn-iscte btn-sm" @click="startMonty">Iniciar/Executar</button>
+                    <button class="btn btn-iscte btn-sm" @click="startMonty">Executar iterações automáticas</button>
                     <button class="btn btn-outline-secondary btn-sm mt-2" @click="resetMonty">Reiniciar</button>
                   </div>
 
