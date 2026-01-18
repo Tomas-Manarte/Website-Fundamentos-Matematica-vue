@@ -46,13 +46,6 @@
           Este método é rápido e está na base de muitos procedimentos em teoria dos números.
         </p>
       </academic-section>
-
-      <div class="mt-3">
-        <router-link :to="{ name: 'divisibility' }" class="btn btn-outline-secondary">
-          Voltar ao tema
-        </router-link>
-      </div>
-
     </academic-section>
   </div>
 </template>

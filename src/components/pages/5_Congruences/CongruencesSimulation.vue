@@ -81,13 +81,6 @@
           extremamente complexos.
         </p>
       </academic-section>
-
-      <div class="mt-3">
-        <router-link :to="{ name: 'congruences' }" class="btn btn-outline-secondary">
-          Voltar às Congruências
-        </router-link>
-      </div>
-
     </academic-section>
   </div>
 </template>

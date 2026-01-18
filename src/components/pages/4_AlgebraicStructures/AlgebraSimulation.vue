@@ -138,12 +138,6 @@
           A simulação oferece intuição, mas a construção matemática rigorosa é mais subtil.
         </p>
       </academic-section>
-
-      <div class="mt-3 d-flex gap-2">
-        <router-link :to="{ name: 'algebra' }" class="btn btn-outline-secondary">Voltar aos Fundamentos</router-link>
-        <router-link to="/" class="btn btn-outline-primary">Ir para Início</router-link>
-      </div>
-
     </academic-section>
   </div>
 </template>
