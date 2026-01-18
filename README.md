@@ -5,8 +5,8 @@ Simulação e material interativo para a unidade curricular *Fundamentos de Mate
 Autores
 -------
 
-- Tomás Manarte
-- Guilherme Catoja
+- Tomás Manarte - 122090
+- Guilherme Catoja - 123568
 
 Resumo
 ------

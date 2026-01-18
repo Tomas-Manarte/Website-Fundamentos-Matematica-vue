@@ -3,7 +3,7 @@
     <div class="footer-bottom simplified">
       <div class="footer-bottom-content">
         <p>&copy; 2025 ISCTE-IUL. Desenvolvido como projeto académico para a disciplina de Fundamentos de Matemática.</p>
-        <p class="authors-list">Autores: Tomás Manarte, Guilherme Catoja</p>
+        <p class="authors-list">Autores: Tomás Manarte - 122090, Guilherme Catoja - 123568</p>
       </div>
     </div>
   </footer>
