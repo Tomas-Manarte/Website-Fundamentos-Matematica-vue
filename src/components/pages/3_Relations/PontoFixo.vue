@@ -216,9 +216,6 @@
             <input class="form-range" type="range" min="4" max="50" v-model.number="unitDiv" @input="updateUnit" />
             <div class="small text-muted">Divisor: {{ unitDiv }} (maior → menos zoom)</div>
           </div>
-          <div class="col-auto d-flex align-items-end">
-            <button class="btn btn-outline-secondary btn-sm" @click="resetStart">Reset (R)</button>
-          </div>
         </div>
 
         <div class="simulation-canvas" style="height:65vh; width:100%;">
@@ -245,7 +242,9 @@ const sketchInstance = ref(null)
 const funcLabels = [
   "f(x) = (x + 2)/2",
   "f(x) = cos(x)",
-  "f(x) = exp(-x)"
+  "f(x) = exp(-x)",
+  "f(x) = x^3",
+  "f(x) = ((x + 1)/x)/2",
 ]
 
 function updateFunc() {

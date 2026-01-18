@@ -15,6 +15,10 @@ export default function(p) {
       return p.cos(val);
     } else if (func_num == 3) {
       return p.exp(-val);
+    } else if (func_num == 4) {
+      return val*val*val;
+    } else if (func_num == 5) {
+      return (val + 1/val) / 2;
     } else {
       return val;
     }
@@ -26,6 +30,8 @@ export default function(p) {
       case 1: return 'f(x) = (x + 2)/2'
       case 2: return 'f(x) = cos(x)'
       case 3: return 'f(x) = exp(-x)'
+      case 4: return 'f(x) = x^3'
+      case 5: return 'f(x) = ((x + 1)/x)/2'
       default: return 'f(x)'
     }
   }
@@ -177,7 +183,7 @@ export default function(p) {
     p.textAlign(p.CENTER);
     p.text("y = x", p.width/2 - 30, -p.height/2 + 20);
     // mostrar expressão/nome da função selecionada
-    p.text(labelFor(func_num), p.width/2 - 10, p.height/2 - 12);
+    p.text(labelFor(func_num), p.width/2 - 100, p.height/2 - 12);
     p.textAlign(p.LEFT);
     p.text(`Início x0: ${start_x.toFixed(3)} (arraste o ponto no eixo x)`, -p.width/2 + 10, -p.height/2 + 20);
     if (p.abs(y(x) - x) <= tolerance) {

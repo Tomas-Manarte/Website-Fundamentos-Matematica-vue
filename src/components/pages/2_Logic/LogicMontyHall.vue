@@ -85,7 +85,6 @@
 
           <p class="mt-2"><strong>Interpretação:</strong> No Monty Hall, o apresentador escolhe deliberadamente portas com cabras para abrir, o que altera \(P(H\mid C=E)\) e concentra a probabilidade nas portas não escolhidas — justificando a estratégia de trocar.</p>
 
-          <p class="mt-2 small text-muted">Referência: indica a fonte exacta que desejas inserir aqui; posso adicionar citações académicas (ex.: Bayes original, textos de estatística) se confirmares a referência desejada.</p>
         </info-box>
 
         <info-box type="theorem" title="Demonstração Formal">
