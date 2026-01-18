@@ -37,9 +37,9 @@ const REFLECTOR_B = "YRUHQSLDPXNGOKMIEBFZCWVJAT";
 
 // Rotor objects
 let rotor = [
-  { type: 'I', pos: 0, ring: 0 },   // Right-most rotor
+  { type: 'III', pos: 0, ring: 0 }, // Left-most rotor
   { type: 'II', pos: 0, ring: 0 },  // Middle rotor
-  { type: 'III', pos: 0, ring: 0 }  // Left-most rotor
+  { type: 'I', pos: 0, ring: 0 }    // Right-most rotor
 ];
 
 // Plugboard (Steckerbrett)
@@ -77,9 +77,9 @@ const CABLE_COLORS = [
 // ROTOR STEPPING (WITH DOUBLE-STEP)
 // =============================================
   function stepRotors() {
-    const r0 = rotor[0];  // right
+    const r0 = rotor[2];  // right (index 2 now)
     const r1 = rotor[1];  // middle
-    const r2 = rotor[2];  // left
+    const r2 = rotor[0];  // left (index 0 now)
 
     const n0 = NOTCHES[r0.type];
     const n1 = NOTCHES[r1.type];
@@ -151,18 +151,18 @@ const CABLE_COLORS = [
     // Plugboard input
     let c = plugboardSwap(letter);
 
-    // Forward rotors (right → left)
-    c = rotorForward(rotor[0], c);
-    c = rotorForward(rotor[1], c);
+    // Forward rotors (right → left, so indices 2 → 1 → 0)
     c = rotorForward(rotor[2], c);
+    c = rotorForward(rotor[1], c);
+    c = rotorForward(rotor[0], c);
 
     // Reflect
     c = reflect(c);
 
-    // Backwards rotors (left → right)
-    c = rotorBackward(rotor[2], c);
-    c = rotorBackward(rotor[1], c);
+    // Backwards rotors (left → right, so indices 0 → 1 → 2)
     c = rotorBackward(rotor[0], c);
+    c = rotorBackward(rotor[1], c);
+    c = rotorBackward(rotor[2], c);
 
     // Plugboard output
     c = plugboardSwap(c);
@@ -373,48 +373,47 @@ const CABLE_COLORS = [
 // =============================================
   function drawOutputPaper() {
     p.push();
-    p.translate(100, 730);
+    p.translate(820, 30);  // NEW POSITION
 
     // Paper background
     p.fill(245, 240, 220);
     p.stroke(100);
     p.strokeWeight(2);
-    p.rect(0, 0, 700, 100, 5);
+    p.rect(0, 0, 350, 680, 5);  // TALLER
 
     // Title
     p.fill(100);
     p.noStroke();
-    p.textSize(14);
+    p.textSize(16);
     p.textAlign(p.LEFT, p.TOP);
-    p.text("INPUT:", 10, 8);
-    p.text("OUTPUT:", 10, 48);
+    p.text("INPUT:", 15, 15);
+    p.text("OUTPUT:", 15, 355);
 
     // Clear button
     p.fill(200, 80, 80);
     p.stroke(150, 50, 50);
     p.strokeWeight(2);
-    p.rect(620, 10, 70, 30, 5);
+    p.rect(260, 15, 75, 35, 5);
     p.fill(255);
     p.noStroke();
     p.textSize(14);
     p.textAlign(p.CENTER, p.CENTER);
-    p.text("CLEAR", 655, 25);
+    p.text("CLEAR", 297.5, 32.5);
 
-    // Input text
+    // Input text area
     p.fill(60, 80, 120);
     p.noStroke();
     p.textSize(16);
-    p.textAlign(p.LEFT, p.CENTER);
+    p.textAlign(p.LEFT, p.TOP);
     p.textFont('monospace');
     
-    // Format input text with spaces every 5 characters
-    let formattedInput = formatText(inputText);
-    p.text(formattedInput, 80, 20);
+    let formattedInput = formatTextWrapped(inputText, 22);
+    p.text(formattedInput, 15, 50);
 
-    // Output text
+    // Output text area
     p.fill(20, 100, 40);
-    let formattedOutput = formatText(outputText);
-    p.text(formattedOutput, 80, 60);
+    let formattedOutput = formatTextWrapped(outputText, 22);
+    p.text(formattedOutput, 15, 390);
 
     p.textFont('sans-serif');
     p.pop();
@@ -422,14 +421,26 @@ const CABLE_COLORS = [
 
 
 // Format text with spaces every 5 characters (standard Enigma format)
-  function formatText(txt) {
+  function formatTextWrapped(txt, charsPerLine) {
     let formatted = "";
+    let lineLength = 0;
+    
     for (let i = 0; i < txt.length; i++) {
-      if (i > 0 && i % 5 === 0) formatted += " ";
+      if (i > 0 && i % 5 === 0) {
+        formatted += " ";
+        lineLength++;
+      }
+      
+      if (lineLength >= charsPerLine) {
+        formatted += "\n";
+        lineLength = 0;
+      }
+      
       formatted += txt[i];
+      lineLength++;
     }
     return formatted;
-  }
+}
 
 
 // =============================================
@@ -481,7 +492,7 @@ const CABLE_COLORS = [
 
   p.mousePressed = function() {
     // Check clear button
-    if (p.mouseX > 720 && p.mouseX < 790 && p.mouseY > 740 && p.mouseY < 770) {
+    if (p.mouseX > 1080 && p.mouseX < 1155 && p.mouseY > 45 && p.mouseY < 80) {
       inputText = "";
       outputText = "";
       return;
@@ -569,13 +580,13 @@ const CABLE_COLORS = [
       let y = plugY + 100;
 
       if (p.dist(p.mouseX, p.mouseY, x, y) < 15) {
-        // Right-click to remove cable
-        if (p.mouseButton === p.RIGHT) {
+        // Left-click to remove cable if already wired
+        if (plugboard[l]) {
           removeCable(l);
           return true;
         }
 
-        // Start dragging new cable
+        // Start dragging new cable (only if not wired)
         dragCable = {
           from: l,
           color: CABLE_COLORS[cables.length % CABLE_COLORS.length]
@@ -632,7 +643,7 @@ const CABLE_COLORS = [
 // =============================================
   p.keyPressed = function() {
     let k = p.key.toUpperCase();
-    if (k < 'A' || k > 'Z') return;
+    if (k.length !== 1 || k < 'A' || k > 'Z') return;
 
     let out = enigmaEncrypt(k);
 
