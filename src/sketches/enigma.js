@@ -292,7 +292,7 @@ const CABLE_COLORS = [
     p.noStroke();
     p.textSize(20);
     p.textAlign(p.LEFT, p.CENTER);
-    p.text("PLUGBOARD (Steckerbrett)", 20, -15);
+    p.text("Plugboard", 20, -15);
 
     // Background panel
     p.fill(30, 35, 45);
