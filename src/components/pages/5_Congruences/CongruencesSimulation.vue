@@ -24,11 +24,42 @@
           para cifrar comunicações militares.
           Cada letra digitada era transformada noutra letra, dependendo da
           configuração interna da máquina.
+          <info-box type="info" title="Componentes da Enigma">
+          <div>
+            A Emigma é constituída por várias partes que encriptam a mensagem.
+            <ul class="mb-0">
+              <li><strong>Rotores:</strong> Os rotores são discos com cablagem interna que substituem cada letra por outra. 
+                Cada rotor possui um anel interno ajustável (Ringstellung), que desloca o alfabeto externo em relação à 
+                cablagem e influencia o momento em que o rotor seguinte roda. A cada tecla premida, o rotor da direita roda sempre, 
+                enquanto os restantes rodam apenas quando atingem posições específicas chamadas entalhes, podendo ocorrer o efeito 
+                de dupla rotação do rotor do meio. Este movimento contínuo faz com que a encriptação mude a cada letra, tornando a 
+                cifra da Enigma extremamente complexa.
+              </li>
+              <li><strong>Plugboard:</strong> O plugboard permite trocar pares de letras antes e depois de passarem pelos rotores.
+                Por exemplo, ao ligar A com B, sempre que A é premido passa a ser tratado como B (e vice-versa).
+              </li>
+              <li><strong>Refletor:</strong> O refletor devolve o sinal elétrico de volta através dos rotores por um caminho diferente.
+                Graças a ele, a mesma configuração da máquina pode ser usada tanto para encriptar como para desencriptar mensagens.
+              </li>
+            </ul>
+          </div>
+          <div>
+            E para interagir com a enigma:
+            <ul class="mb-0">
+              <li><strong>Teclado:</strong> O teclado é onde o operador introduz a mensagem, letra a letra.
+                Cada tecla premida envia um sinal elétrico através do plugboard, rotores e refletor.
+              </li>
+              <li><strong>Lampboard:</strong> O lampboard mostra o resultado da encriptação.
+                Após premir uma tecla, uma lâmpada acende indicando a letra encriptada correspondente.
+                O operador anota essa letra para formar a mensagem cifrada.
+              </li>
+            </ul>
+          </div>
+        </info-box>
         </p>
 
         <p>
-          O aspeto crucial da Enigma é que a transformação mudava a cada tecla
-          pressionada, criando um sistema altamente dinâmico.
+          O aspeto crucial da Enigma é que a configuração da máquina muda a cada tecla pressionada, criando um sistema altamente dinâmico.
         </p>
       </academic-section>
 
@@ -80,6 +111,19 @@
           quando combinadas e repetidas, podem gerar sistemas criptográficos
           extremamente complexos.
         </p>
+        <info-box type="theorem" title="Configuração da Máquina Enigma">
+          <ul>
+            <li><strong>Rotores (esquerda → direita):</strong> II – IV – I</li>
+            <li><strong>Posições iniciais:</strong> Q – M – F</li>
+            <li><strong>Anéis internos:</strong> L – G – W</li>
+            <li>
+              <strong>Plugboard:</strong>
+              A↔G, M↔T, L↔P, R↔Z, C↔F, D↔H
+            </li>
+          </ul>
+          <p><strong>Mensagem:</strong></p>
+          <p>ZXNQX REOBX ORWS</p>
+        </info-box>
       </academic-section>
     </academic-section>
   </div>

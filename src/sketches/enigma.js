@@ -491,75 +491,76 @@ const CABLE_COLORS = [
   }
 
   p.mousePressed = function() {
-    // Check clear button
-    if (p.mouseX > 1080 && p.mouseX < 1155 && p.mouseY > 45 && p.mouseY < 80) {
-      inputText = "";
-      outputText = "";
-      return;
-    }
+  // Check clear button
+  if (p.mouseX > 1080 && p.mouseX < 1155 && p.mouseY > 45 && p.mouseY < 80) {
+    inputText = "";
+    outputText = "";
+    return;
+  }
 
-    // Check plugboard first
-    if (handlePlugboardClick()) return;
+  // Check dropdown FIRST (before anything else)
+  if (dropdown) {
+    for (let j = 0; j < dropdown.options.length; j++) {
+      let yy = dropdown.y + 25 + j * 30;
 
-    // Click rotor - match the actual rotor drawing positions
-    for (let i = 0; i < 3; i++) {
-      let x = 120 + i * 220 + 100;  // Same as drawRotors calculation
-      let y = 30 + 100;  // Translate (30) + center of rotor display (100)
-      
-      // Check if click is within rotor rectangle
-      if (p.mouseX > x - 60 && p.mouseX < x + 60 && p.mouseY > y - 50 && p.mouseY < y + 80) {
+      if (p.mouseY > yy - 15 && p.mouseY < yy + 15) {
 
-        // Open rotor type dropdown
-        dropdown = {
-          x: x,
-          y: y + 90,  // Position below the rotor
-          rotorIndex: i,
-          mode: 'type',
-          options: ['I', 'II', 'III', 'IV', 'V']
-        };
-        return;
-      }
-    }
+        if (dropdown.mode === 'type') {
+          rotor[dropdown.rotorIndex].type = dropdown.options[j];
 
-    // Dropdown selection
-    if (dropdown) {
-      for (let j = 0; j < dropdown.options.length; j++) {
-        let yy = dropdown.y + 25 + j * 30;
+          // Next: letter menu
+          dropdown.mode = 'letter';
+          dropdown.options = [];
+          for (let k = 0; k < 26; k++) dropdown.options.push(String.fromCharCode(65 + k));
+          return;  // KEY FIX: return here so dropdown stays open
 
-        if (p.mouseY > yy - 15 && p.mouseY < yy + 15) {
+        } else if (dropdown.mode === 'letter') {
+          rotor[dropdown.rotorIndex].pos = j;
+          
+          // Next: ring setting menu
+          dropdown.mode = 'ring';
+          dropdown.options = [];
+          for (let k = 0; k < 26; k++) dropdown.options.push(String.fromCharCode(65 + k));
+          return;  // KEY FIX: return here so dropdown stays open
 
-          if (dropdown.mode === 'type') {
-            rotor[dropdown.rotorIndex].type = dropdown.options[j];
-
-            // Next: letter menu
-            dropdown.mode = 'letter';
-            dropdown.options = [];
-            for (let k = 0; k < 26; k++) dropdown.options.push(String.fromCharCode(65 + k));
-            return;  // KEY FIX: return here so dropdown stays open
-
-          } else if (dropdown.mode === 'letter') {
-            rotor[dropdown.rotorIndex].pos = j;
-            
-            // Next: ring setting menu
-            dropdown.mode = 'ring';
-            dropdown.options = [];
-            for (let k = 0; k < 26; k++) dropdown.options.push(String.fromCharCode(65 + k));
-            return;  // KEY FIX: return here so dropdown stays open
-
-          } else if (dropdown.mode === 'ring') {
-            rotor[dropdown.rotorIndex].ring = j;
-            dropdown = null;  // Close dropdown after ring setting
-            return;
-          }
+        } else if (dropdown.mode === 'ring') {
+          rotor[dropdown.rotorIndex].ring = j;
+          dropdown = null;  // Close dropdown after ring setting
+          return;
         }
       }
-
-      // Click outside dropdown closes it
-      if (p.mouseX < dropdown.x - 70 || p.mouseX > dropdown.x + 70 || p.mouseY < dropdown.y || p.mouseY > dropdown.y + dropdown.options.length * 30 + 10) {
-        dropdown = null;
-      }
     }
-  };
+
+    // Click outside dropdown closes it
+    if (p.mouseX < dropdown.x - 70 || p.mouseX > dropdown.x + 70 || p.mouseY < dropdown.y || p.mouseY > dropdown.y + dropdown.options.length * 30 + 10) {
+      dropdown = null;
+    }
+    return;  // Always return after handling dropdown
+  }
+
+  // Check plugboard
+  if (handlePlugboardClick()) return;
+
+  // Click rotor - match the actual rotor drawing positions
+  for (let i = 0; i < 3; i++) {
+    let x = 120 + i * 220 + 100;  // Same as drawRotors calculation
+    let y = 30 + 100;  // Translate (30) + center of rotor display (100)
+    
+    // Check if click is within rotor rectangle
+    if (p.mouseX > x - 60 && p.mouseX < x + 60 && p.mouseY > y - 50 && p.mouseY < y + 80) {
+
+      // Open rotor type dropdown
+      dropdown = {
+        x: x,
+        y: y - 80,  // Position closer to the rotor
+        rotorIndex: i,
+        mode: 'type',
+        options: ['I', 'II', 'III', 'IV', 'V']
+      };
+      return;
+    }
+  }
+};
 
 
 // =============================================
